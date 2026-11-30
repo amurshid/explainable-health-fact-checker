@@ -1,0 +1,98 @@
+{
+  "test_pretrained_known": {
+    "mean_4gram_copy_rate_from_evidence": 0.48745471941573854,
+    "share_outputs_mostly_copied(>=0.8)": 0.35020408163265304,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.8850559092484988,
+    "bertscore_f1_other": 0.8672754572406751,
+    "rougeL_f1_verbatim_subset": 0.2886160873101224,
+    "rougeL_f1_other": 0.16115043969611959,
+    "blank": 0,
+    "length_capped": 5,
+    "median_generated_tokens": 23.0
+  },
+  "test_finetuned_known": {
+    "mean_4gram_copy_rate_from_evidence": 0.2218023989713452,
+    "share_outputs_mostly_copied(>=0.8)": 0.12408163265306123,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.8677233728078696,
+    "bertscore_f1_other": 0.8569680300477432,
+    "rougeL_f1_verbatim_subset": 0.26930118448925766,
+    "rougeL_f1_other": 0.1985810468043738,
+    "blank": 0,
+    "length_capped": 345,
+    "median_generated_tokens": 44.0
+  },
+  "test_pretrained_known_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.5060135601746238,
+    "share_outputs_mostly_copied(>=0.8)": 0.3795918367346939,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.888722307406939,
+    "bertscore_f1_other": 0.8692502187267286,
+    "rougeL_f1_verbatim_subset": 0.27215513866973523,
+    "rougeL_f1_other": 0.1634102708443666,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 22.0
+  },
+  "test_finetuned_known_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.3289019702481554,
+    "share_outputs_mostly_copied(>=0.8)": 0.17877551020408164,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.9015982508659363,
+    "bertscore_f1_other": 0.8818610643142979,
+    "rougeL_f1_verbatim_subset": 0.36079137232535025,
+    "rougeL_f1_other": 0.23794383860561602,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 38.0
+  },
+  "test_finetuned_retrieved_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.32550896268419516,
+    "share_outputs_mostly_copied(>=0.8)": 0.17469387755102042,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.8995134890079498,
+    "bertscore_f1_other": 0.8786044482226786,
+    "rougeL_f1_verbatim_subset": 0.35235436327684333,
+    "rougeL_f1_other": 0.22796042755589366,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 39.0
+  },
+  "test_pretrained_retrieved_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.5019412067244454,
+    "share_outputs_mostly_copied(>=0.8)": 0.38448979591836735,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.8913016952001132,
+    "bertscore_f1_other": 0.8677893199877108,
+    "rougeL_f1_verbatim_subset": 0.27074686449319324,
+    "rougeL_f1_other": 0.15873283306124478,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 22.0
+  },
+  "test_finetuned_gold_article_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.33886314250575855,
+    "share_outputs_mostly_copied(>=0.8)": 0.1836734693877551,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.9006757506957421,
+    "bertscore_f1_other": 0.8813379500554577,
+    "rougeL_f1_verbatim_subset": 0.3569411070174872,
+    "rougeL_f1_other": 0.23588146175164737,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 38.0
+  },
+  "test_pretrained_gold_article_fix": {
+    "mean_4gram_copy_rate_from_evidence": 0.521316931238017,
+    "share_outputs_mostly_copied(>=0.8)": 0.39510204081632655,
+    "verbatim_reference_subset_n": 130,
+    "bertscore_f1_verbatim_subset": 0.8918415752741007,
+    "bertscore_f1_other": 0.8689602570990994,
+    "rougeL_f1_verbatim_subset": 0.27241937247245857,
+    "rougeL_f1_other": 0.16373861948694055,
+    "blank": 0,
+    "length_capped": 0,
+    "median_generated_tokens": 23.0
+  }
+}

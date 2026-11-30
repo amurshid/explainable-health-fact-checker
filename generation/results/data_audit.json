@@ -1,0 +1,413 @@
+{
+  "source_archive": {
+    "path": "data\\raw\\PUBHEALTH.zip",
+    "sha256": "3f0a5541f4a60c09a138a896621402893ce4b3a37060363d9257010c2c27fc3a",
+    "members": {
+      "PUBHEALTH/train.tsv": {
+        "member": "PUBHEALTH/train.tsv",
+        "header_ok": true,
+        "physical_data_lines": 9832,
+        "nonblank_data_lines": 9832,
+        "record_starts": 9814,
+        "orphan_lines_before_first_anchor": [],
+        "parse_methods": {
+          "strict_quoted_tsv": 9804,
+          "unresolved": 10
+        },
+        "sha256": "e65719e0ef6acff53f267f6a5329a6b46be7fd7e1d6c8b118dc2e3301f34712e"
+      },
+      "PUBHEALTH/dev.tsv": {
+        "member": "PUBHEALTH/dev.tsv",
+        "header_ok": true,
+        "physical_data_lines": 1240,
+        "nonblank_data_lines": 1234,
+        "record_starts": 1227,
+        "orphan_lines_before_first_anchor": [],
+        "parse_methods": {
+          "strict_quoted_tsv": 1224,
+          "unresolved": 1,
+          "literal_tab_split": 2
+        },
+        "sha256": "dd60bbc5af26e1c096afc81fe22991418a501a4b7803abbe2522596f81cfcbed"
+      },
+      "PUBHEALTH/test.tsv": {
+        "member": "PUBHEALTH/test.tsv",
+        "header_ok": true,
+        "physical_data_lines": 1251,
+        "nonblank_data_lines": 1243,
+        "record_starts": 1235,
+        "orphan_lines_before_first_anchor": [],
+        "parse_methods": {
+          "strict_quoted_tsv": 1235
+        },
+        "sha256": "046e54ea006bb04a9fe82748b7dad61b8974835691a089081fa7c111e6cd52b9"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.1.3",
+    "scikit_learn": "1.6.1"
+  },
+  "policy": {
+    "cleaning": "html.unescape; strip tags; control chars -> space; drop zero-width; Unicode NFC; collapse whitespace; strip",
+    "comparison_key": "NFKC; curly->straight quotes; casefold; collapse whitespace",
+    "labels": [
+      "true",
+      "false",
+      "mixture",
+      "unproven"
+    ],
+    "substantive": "claim, main_text and explanation must each contain >=1 word with a letter",
+    "within_split_duplicates": "connect records sharing norm claim_id or norm claim; keep earliest if fully equivalent (claim, main_text, explanation, label); quarantine whole group on any conflict",
+    "holdout_isolation": "drop train candidates sharing norm claim_id, claim, main_text or explanation with the cleaned dev.tsv holdout",
+    "partition": "train rows grouped by shared norm main_text or explanation; first fold of StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=42) -> validation",
+    "evidence_selector": "Known-article selector v1: clean main_text -> split_sentences (fixed English rule, abbreviation/initial/acronym aware) -> drop exact norm_key-duplicate sentences (keep first) -> terms = case-folded alphanumeric words, excluding a frozen stop-word list and terms of <=2 characters unless all digits -> score = |distinct claim terms shared by sentence| / sqrt(|distinct sentence terms|) (0 if sentence has no terms) -> order by (sentence has >=5 whitespace words first, score descending, article order ascending) -> take at most 3, re-ranked 1..3 in that order. sentence_index is the 0-based position in the split article (before duplicate removal)."
+  },
+  "reviewed_mismatch": {
+    "claim_id": "11514",
+    "found": true,
+    "verified": true,
+    "claim": "Results mixed on Merck’s new painkiller",
+    "article_start": "Shareholders of BHP, the world’s biggest listed miner, voted at meetings in October and November against a resolution to suspend the global miner’s membership in some industry groups, saying it was effectively paying the pro-coal lobby. Adam Matthews, director of ethics and engagement at the Church ",
+    "explanation_start": "Ethical investors, including the Church of England, plan to extend their campaign for miners and other big businesses to stop funding industry associations that block progress on U.N. goals to curb climate change, they said on Tuesday.",
+    "claim_mentions_merck": true,
+    "claim_mentions_painkiller": true,
+    "article_mentions_merck": false,
+    "article_mentions_climate": true,
+    "explanation_mentions_climate": true,
+    "claim_article_shared_terms": []
+  },
+  "duplicates": {
+    "train": {
+      "groups_with_multiple_records": 2,
+      "equivalent_copies_dropped": 0,
+      "conflict_groups": 2,
+      "conflict_rows_quarantined": 4
+    },
+    "dev": {
+      "groups_with_multiple_records": 0,
+      "equivalent_copies_dropped": 0,
+      "conflict_groups": 0,
+      "conflict_rows_quarantined": 0
+    }
+  },
+  "holdout_overlap": {
+    "rows_removed": 83,
+    "matched_field_counts": {
+      "main_text": 82,
+      "explanation": 34
+    }
+  },
+  "partition": {
+    "train_groups": 9531,
+    "multi_record_groups": 158
+  },
+  "team_manifest": {
+    "path": "shared\\splits\\split_manifest.jsonl",
+    "sha256": "2ce814ea4ec040b86026168fe6e99f5ff06a7a4a517f6818304866bba4ce5e88",
+    "ids_in_manifest": 11041,
+    "ids_not_in_prepared_data": [
+      "10149",
+      "11284",
+      "11514",
+      "124",
+      "130",
+      "13093",
+      "13453",
+      "136",
+      "15623",
+      "176",
+      "18462",
+      "210",
+      "23534",
+      "24102",
+      "254",
+      "256",
+      "30048",
+      "306",
+      "30796",
+      "31863",
+      "339",
+      "34437",
+      "349",
+      "35481",
+      "37279",
+      "38107",
+      "386",
+      "38612",
+      "39144",
+      "393",
+      "39518",
+      "39527",
+      "39553",
+      "39629",
+      "39819",
+      "39981",
+      "40007",
+      "40188",
+      "402",
+      "40252",
+      "40832",
+      "40833",
+      "40935",
+      "40937",
+      "40973",
+      "40976",
+      "41002",
+      "41003",
+      "41004",
+      "41005",
+      "41007",
+      "41009",
+      "41010",
+      "41012",
+      "41013",
+      "41014",
+      "41015",
+      "41016",
+      "41033",
+      "41034",
+      "41035",
+      "41036",
+      "41038",
+      "41039",
+      "41040",
+      "41041",
+      "41042",
+      "41043",
+      "41045",
+      "41047",
+      "41063",
+      "41065",
+      "41066",
+      "41067",
+      "41068",
+      "41083",
+      "41206",
+      "41207",
+      "41308",
+      "41309",
+      "41310",
+      "41311",
+      "41312",
+      "41313",
+      "41315",
+      "41319",
+      "41321",
+      "41672",
+      "41673",
+      "41703",
+      "566",
+      "607",
+      "724",
+      "731",
+      "8869",
+      "8870",
+      "8890",
+      "8891",
+      "96"
+    ]
+  },
+  "checks": {
+    "every_active_record_has_disposition": true,
+    "required_fields_present_and_nonempty": true,
+    "labels_valid": true,
+    "claim_ids_unique": true,
+    "evidence_well_formed": true,
+    "pairwise_exact_normalized_overlap": {
+      "train|validation": {
+        "claim_id": 0,
+        "claim": 0,
+        "main_text": 0,
+        "explanation": 0
+      },
+      "train|test": {
+        "claim_id": 0,
+        "claim": 0,
+        "main_text": 0,
+        "explanation": 0
+      },
+      "validation|test": {
+        "claim_id": 0,
+        "claim": 0,
+        "main_text": 0,
+        "explanation": 0
+      }
+    },
+    "zero_pairwise_overlap": true,
+    "within_split_duplicate_ids_or_claims": {
+      "train": {
+        "claim_id": 0,
+        "claim": 0
+      },
+      "validation": {
+        "claim_id": 0,
+        "claim": 0
+      },
+      "test": {
+        "claim_id": 0,
+        "claim": 0
+      }
+    },
+    "records_without_evidence": 0
+  },
+  "counts": {
+    "train": {
+      "rows": 8745,
+      "true": 4528,
+      "false": 2689,
+      "mixture": 1284,
+      "unproven": 244
+    },
+    "validation": {
+      "rows": 972,
+      "true": 504,
+      "false": 298,
+      "mixture": 143,
+      "unproven": 27
+    },
+    "test": {
+      "rows": 1225,
+      "true": 636,
+      "false": 382,
+      "mixture": 166,
+      "unproven": 41
+    },
+    "total": {
+      "rows": 10942,
+      "true": 5668,
+      "false": 3369,
+      "mixture": 1593,
+      "unproven": 312
+    }
+  },
+  "exclusions": {
+    "total": 99,
+    "by_reason": {
+      "unresolved_tsv_record": 11,
+      "reviewed_claim_article_mismatch": 1,
+      "duplicate_group_conflict": 4,
+      "holdout_overlap": 83
+    },
+    "by_reason_and_source": {
+      "PUBHEALTH/train.tsv:unresolved_tsv_record": 10,
+      "PUBHEALTH/dev.tsv:unresolved_tsv_record": 1,
+      "PUBHEALTH/dev.tsv:reviewed_claim_article_mismatch": 1,
+      "PUBHEALTH/train.tsv:duplicate_group_conflict": 4,
+      "PUBHEALTH/train.tsv:holdout_overlap": 83
+    }
+  },
+  "review_flags_for_human_review": [],
+  "evidence_stats": {
+    "train": {
+      "3": 8740,
+      "2": 3,
+      "1": 2
+    },
+    "validation": {
+      "3": 972
+    },
+    "test": {
+      "3": 1225
+    }
+  },
+  "reference_verbatim_in_article": {
+    "train": 271,
+    "validation": 35,
+    "test": 130
+  },
+  "archive_test_reserved": {
+    "note": "archive test.tsv parsed for integrity only; reserved outside project evaluation",
+    "record_starts": 1235,
+    "parsed": 1235,
+    "unresolved": [],
+    "label_counts": {
+      "false": 388,
+      "true": 599,
+      "unproven": 45,
+      "mixture": 201,
+      "": 2
+    }
+  },
+  "tokenizer_stats": {
+    "tokenizer": "transformers.AutoTokenizer(use_fast=True) google/flan-t5-base@7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "counts_include_special_tokens": true,
+    "max_input_tokens": 512,
+    "max_target_tokens": 960,
+    "train": {
+      "formatted_input": {
+        "n": 8745,
+        "median": 150.0,
+        "p95": 277.7999999999993,
+        "p99": 402.5599999999995,
+        "max": 798,
+        "mean": 163.28141795311606
+      },
+      "gold_explanation": {
+        "n": 8745,
+        "median": 54.0,
+        "p95": 376.7999999999993,
+        "p99": 546.119999999999,
+        "max": 943,
+        "mean": 107.34785591766723
+      },
+      "inputs_over_512": 30,
+      "targets_over_960": 0
+    },
+    "validation": {
+      "formatted_input": {
+        "n": 972,
+        "median": 149.0,
+        "p95": 275.3499999999998,
+        "p99": 347.15999999999985,
+        "max": 511,
+        "mean": 161.95679012345678
+      },
+      "gold_explanation": {
+        "n": 972,
+        "median": 53.0,
+        "p95": 340.3499999999998,
+        "p99": 480.5099999999993,
+        "max": 755,
+        "mean": 102.5843621399177
+      },
+      "inputs_over_512": 0,
+      "targets_over_960": 0
+    },
+    "test": {
+      "formatted_input": {
+        "n": 1225,
+        "median": 148.0,
+        "p95": 260.39999999999986,
+        "p99": 372.15999999999985,
+        "max": 642,
+        "mean": 159.80408163265307
+      },
+      "gold_explanation": {
+        "n": 1225,
+        "median": 54.0,
+        "p95": 355.0,
+        "p99": 575.76,
+        "max": 857,
+        "mean": 103.21469387755101
+      },
+      "inputs_over_512": 2,
+      "targets_over_960": 0
+    }
+  },
+  "output_sha256": {
+    "train.jsonl": "d96818e2b00fd34e70aff353280de3da66e2ea7ccd1b4feb986d1008f45125ed",
+    "validation.jsonl": "4854de225cd355a99875d1afe697c9a124c0784b3b1b098aa74998ae59dc36e1",
+    "test.jsonl": "f8f52cef9dfb5af63e10120f6cb772859d77598aef5b1fba104cdd9822b16647",
+    "split_manifest.jsonl": "cdf06493c08686900106613790467168480d3435c2a91c89bb3b32662a3f4850",
+    "excluded_rows.jsonl": "5a31ae4802e621db9ab5e8f34fecc8ffba6005b7250fcb9827fd0ca0b132368a"
+  },
+  "split_manifest_sha256": "cdf06493c08686900106613790467168480d3435c2a91c89bb3b32662a3f4850",
+  "limitations": [
+    "Only exact normalised overlap is removed; near-duplicate wording across splits is not audited.",
+    "Archive labels are kept as the source labels; subject-matter label correctness is not verified (heuristic rating-phrase disagreements are listed for human review only).",
+    "Evidence is selected from each claim's own known article (generator input preparation, not retrieval)."
+  ]
+}

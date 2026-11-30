@@ -1,0 +1,55 @@
+{
+  "longest_input_claim_id": "27707",
+  "longest_input_tokens": 798,
+  "longest_target_claim_id": "10278",
+  "longest_target_tokens": 943,
+  "decoded_source": "Explain the claim using only the evidence. State what is supported or uncertain. Claim: \"The money the Clinton Foundation took from from foreign governments while Hillary Clinton was secretary of state \"\"is clearly illegal. ... The Constitution says you can’t take this stuff.\" Evidence: 1. Our ruling Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. 2. It is clearly illegal. ... The Constitution says you can’t take this stuff.\"\" 3. He continued, \"\"My point is they took money from foreign governments while she was secretary of State. Explanation:</s>",
+  "decoded_target": "\"Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. It is clearly illegal. ... The Constitution says you can’t take this stuff.\"\" A clause in the Constitution does prohibit U.S. officials such as former Secretary of State Hillary Clinton from receiving gifts, or emoluments, from foreign governments. But the gifts in this case were donations from foreign governments that went to the Clinton Foundation, not Hillary Clinton. She was not part of the foundation her husband founded while she was secretary of state. Does that violate the Constitution? Some libertarian-minded constitutional law experts say it very well could. Others are skeptical. What’s clear is there is room for ambiguity, and the donations are anything but \"\"clearly illegal.\"\" The reality is this a hazy part of U.S. constitutional law.",
+  "original_target": "\"Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. It is clearly illegal. … The Constitution says you can’t take this stuff.\"\" A clause in the Constitution does prohibit U.S. officials such as former Secretary of State Hillary Clinton from receiving gifts, or emoluments, from foreign governments. But the gifts in this case were donations from foreign governments that went to the Clinton Foundation, not Hillary Clinton. She was not part of the foundation her husband founded while she was secretary of state. Does that violate the Constitution? Some libertarian-minded constitutional law experts say it very well could. Others are skeptical. What’s clear is there is room for ambiguity, and the donations are anything but \"\"clearly illegal.\"\" The reality is this a hazy part of U.S. constitutional law.",
+  "target_padding": {
+    "label_lengths": [
+      193,
+      349
+    ],
+    "padded_positions_minus100": 156
+  },
+  "worst_case_batches": [
+    {
+      "shapes": {
+        "input_ids": [
+          2,
+          512
+        ],
+        "attention_mask": [
+          2,
+          512
+        ],
+        "labels": [
+          2,
+          943
+        ],
+        "decoder_input_ids": [
+          2,
+          943
+        ]
+      },
+      "loss": 3.630850076675415
+    }
+  ],
+  "worst_case_peak_mem_gib": 2.2548131942749023,
+  "one_update_train_loss": 3.247422933578491,
+  "parameters_changed": true,
+  "one_update_peak_mem_gib": 4.753265857696533,
+  "one_generation": {
+    "claim_id": "9851",
+    "text": "The story did a good job of explaining that neither of the two approaches compared were new and that the point of the study was to determine how the two sites compare in terms of their use. The underlying weakness of the study, that it is not a controlled trial, may mean that the patients who had the wrist approach had something else about them that helped to reduce risk.",
+    "capped": false,
+    "seconds": 2.3102855999895837
+  },
+  "batch_settings": {
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "per_device_eval_batch_size": 2
+  },
+  "status": "passed"
+}

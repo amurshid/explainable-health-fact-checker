@@ -1,0 +1,204 @@
+[
+  {
+    "case": "success",
+    "claim_id": "21739",
+    "label": "false",
+    "claim": "Lois Kolkhorst Says $500 billion in Medicare cuts are coming.",
+    "evidence": [
+      "She added: \"We know that we have these cuts coming our way of over half a trillion to Medicare.\"",
+      "The referenced $500 billion figure depends on a slowing in the pace of Medicare cost increases.",
+      "Kolkhorst’s chief of staff, Chris Steinbach, suggested the projected reductions in rates are tantamount to cuts in Medicare."
+    ],
+    "reference": "Lois Kolkhorst says $500 billion in Medicare cuts are coming",
+    "finetuned_prediction": "Lois Kolkhorst says $500 billion in Medicare cuts are coming.",
+    "pretrained_prediction": "1. Kolkhorst’s chief of staff, Chris Steinbach, suggested the projected reductions in rates are tantamount to cuts in Medicare.",
+    "scores_finetuned": {
+      "bertscore": 0.99,
+      "rouge1": 1.0,
+      "rouge2": 1.0,
+      "rougeL": 1.0
+    },
+    "scores_pretrained": {
+      "bertscore": 0.8964,
+      "rouge1": 0.3333,
+      "rouge2": 0.0714,
+      "rougeL": 0.2
+    },
+    "copy_rate_4gram": 0.0,
+    "support": [
+      {
+        "sentence": "Lois Kolkhorst says $500 billion in Medicare cuts are coming.",
+        "content_terms": 7,
+        "share_terms_in_evidence": 0.8571428571428572,
+        "terms_not_in_evidence": [
+          "lois"
+        ],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      }
+    ],
+    "finetuned_fix_prediction": "Lois Kolkhorst says $500 billion in Medicare cuts are coming.",
+    "scores_finetuned_fix": {
+      "bertscore": 0.99,
+      "rouge1": 1.0,
+      "rouge2": 1.0,
+      "rougeL": 1.0
+    },
+    "support_fix": [
+      {
+        "sentence": "Lois Kolkhorst says $500 billion in Medicare cuts are coming.",
+        "content_terms": 7,
+        "share_terms_in_evidence": 0.8571428571428572,
+        "terms_not_in_evidence": [
+          "lois"
+        ],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      }
+    ]
+  },
+  {
+    "case": "typical (median)",
+    "claim_id": "18506",
+    "label": "false",
+    "claim": "Nelson Wolff Says uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to Texas private insurance rates.",
+    "evidence": [
+      "Our ruling Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates.",
+      "Wolff then said it’s estimated that some $1,800 is added to \"your private insurance rates\" due to uncompensated care given by \"hospitals throughout Texas,\" a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference.",
+      "He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncompensated care."
+    ],
+    "reference": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates. His figure strikes us as worthy of skepticism partly because research on this topic seems to be driven by up-front assumptions--some of them fiercely debated. As troubling, the figure reflects 2009 estimates reached using a previous estimate of how much of such costs were passed through in 2005, nearly a decade ago. We found no post-2009 state-by-state estimates of the cost impact, while other analyses have found that although cost-shifting occurs, private insurance rates are not greatly affected. This claim, which retains an element of truth.",
+    "finetuned_prediction": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates. Wolff then said it’s estimated that some $1,800 is added to “your private insurance rates” due to uncompensated care given by “hospitals throughout Texas,” a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference. He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncompensated care.",
+    "pretrained_prediction": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates. 2. Wolff then said it’s estimated that some $1,800 is added to “your private insurance rates” due to uncompensated care given by “hospitals throughout Texas,” a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference on the press conference. 3. He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncompensated care.",
+    "scores_finetuned": {
+      "bertscore": 0.8706,
+      "rouge1": 0.3942,
+      "rouge2": 0.2233,
+      "rougeL": 0.2788
+    },
+    "scores_pretrained": {
+      "bertscore": 0.8691,
+      "rouge1": 0.3832,
+      "rouge2": 0.217,
+      "rougeL": 0.271
+    },
+    "copy_rate_4gram": 1.0,
+    "support": [
+      {
+        "sentence": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates.",
+        "content_terms": 15,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": true
+      },
+      {
+        "sentence": "Wolff then said it’s estimated that some $1,800 is added to “your private insurance rates” due to uncompensated care given by “hospitals throughout Texas,” a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference.",
+        "content_terms": 28,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": true
+      },
+      {
+        "sentence": "He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncompensated care.",
+        "content_terms": 16,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": true
+      }
+    ],
+    "finetuned_fix_prediction": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates. Wolff then said it’s estimated that some 1,800 is added to “Your Private Insurance Rates” due to “hospitals throughout Texas,” a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference. He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncomppensated care.",
+    "scores_finetuned_fix": {
+      "bertscore": 0.8664,
+      "rouge1": 0.3922,
+      "rouge2": 0.2277,
+      "rougeL": 0.2745
+    },
+    "support_fix": [
+      {
+        "sentence": "Wolff said uncompensated health care costs absorbed by Texas hospitals are adding $1,800 a year to private insurance rates.",
+        "content_terms": 15,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": true
+      },
+      {
+        "sentence": "Wolff then said it’s estimated that some 1,800 is added to “Your Private Insurance Rates” due to “hospitals throughout Texas,” a figure we spotted in Patricia Kilday Hart’s April 2, 2013, Houston Chronicle column on the press conference.",
+        "content_terms": 25,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      },
+      {
+        "sentence": "He said private insurance costs were more likely to be affected by Medicare rates or the relative concentration of hospitals in communities than ups and downs in expenditures on uncomppensated care.",
+        "content_terms": 16,
+        "share_terms_in_evidence": 0.9375,
+        "terms_not_in_evidence": [
+          "uncomppensated"
+        ],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      }
+    ]
+  },
+  {
+    "case": "failure",
+    "claim_id": "34307",
+    "label": "unproven",
+    "claim": "Blue Buffalo pet food contains unsafe and higher-than-average levels of lead.",
+    "evidence": [
+      "In June 2017, a rumor appeared that Blue Buffalo brand pet food had been recalled because it contained toxic levels of lead: I have seen claims that Blue Buffalo brand dog food contains unhealthy amounts of lead.",
+      "In response to the March 2018 viral warning, Blue Buffalo issued a statement via Facebook “to set the record straight about these baseless allegations,” asserting that their pet food products were safe:",
+      "The claims upon which the lead rumors were based came from a lawsuit [PDF] filed by one individual in California, who claimed to have “independently tested” varieties of Blue Buffalo dog food after the death of a pet: Plaintiff’s independent lab testing of the Contaminated Dog Foods found that Blue Wilderness Chicken Recipe for Small Breed Adult Dogs contains 200 ppb of lead; Blue Freedom Grain-Free Chicken Recipe for Small Breed Adult Dogs contains 140 ppb of lead; and Blue Basics Grain-Free Turkey & Potato Recipe for Adult Dogs contains a staggering 840 ppb of lead."
+    ],
+    "reference": "Aside from a single claimant’s lawsuit against Blue Buffalo and an unrelated recall on one variety of Blue Buffalo product in March 2017, we found no credible information suggesting that Blue Buffalo dog food was tested and found to have abnormally high levels of lead.",
+    "finetuned_prediction": "Blue Buffalo Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Conta",
+    "pretrained_prediction": "Blue Buffalo brand dog food contains unsafe levels of lead.",
+    "scores_finetuned": {
+      "bertscore": 0.728,
+      "rouge1": 0.0152,
+      "rouge2": 0.0114,
+      "rougeL": 0.0152
+    },
+    "scores_pretrained": {
+      "bertscore": 0.8883,
+      "rouge1": 0.25,
+      "rouge2": 0.1481,
+      "rougeL": 0.25
+    },
+    "copy_rate_4gram": 0.0020876826722338203,
+    "support": [
+      {
+        "sentence": "Blue Buffalo Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Contaminated Dog Food Conta",
+        "content_terms": 6,
+        "share_terms_in_evidence": 0.8333333333333334,
+        "terms_not_in_evidence": [
+          "conta"
+        ],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      }
+    ],
+    "finetuned_fix_prediction": "Blue Buffalo Dog Food Contaminated with Lead",
+    "scores_finetuned_fix": {
+      "bertscore": 0.8729,
+      "rouge1": 0.1887,
+      "rouge2": 0.1176,
+      "rougeL": 0.1887
+    },
+    "support_fix": [
+      {
+        "sentence": "Blue Buffalo Dog Food Contaminated with Lead",
+        "content_terms": 6,
+        "share_terms_in_evidence": 1.0,
+        "terms_not_in_evidence": [],
+        "numbers_not_in_evidence": [],
+        "copied_from_evidence": false
+      }
+    ]
+  }
+]

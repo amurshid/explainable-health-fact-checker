@@ -1,0 +1,218 @@
+{
+  "test_pretrained_known": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 10,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_finetuned_known": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 400,
+    "blank_predictions_scored_zero": 0
+  },
+  "valsub_finetuned_baseline": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 3,
+    "predictions_over_capacity": 123,
+    "blank_predictions_scored_zero": 0
+  },
+  "valsub_finetuned_nrng3": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 3,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "valsub_finetuned_nrng4": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 3,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "valsub_finetuned_reppen1p2": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 3,
+    "predictions_over_capacity": 112,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_pretrained_known_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_finetuned_known_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_finetuned_retrieved_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_pretrained_retrieved_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_finetuned_gold_article_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  },
+  "test_pretrained_gold_article_fix": {
+    "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+    "settings": {
+      "model_type": "roberta-large",
+      "num_layers": 17,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": true,
+      "return_hash": true,
+      "batch_size": 32
+    },
+    "bert_score_module_version": "0.3.12",
+    "bert_score_installed_version": "0.3.13",
+    "token_capacity": 512,
+    "references_over_capacity": 16,
+    "predictions_over_capacity": 0,
+    "blank_predictions_scored_zero": 0
+  }
+}

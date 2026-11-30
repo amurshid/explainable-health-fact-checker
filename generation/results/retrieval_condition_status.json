@@ -1,0 +1,48 @@
+{
+  "retrieved": {
+    "status": "run",
+    "path": "C:\\Users\\uzair\\NLP\\team_repo\\retrieval\\evidence\\retrieved_test.jsonl",
+    "conditions": {
+      "test_finetuned_retrieved_fix": {
+        "no_repeat_ngram_size": 3
+      },
+      "test_pretrained_retrieved_fix": {
+        "no_repeat_ngram_size": 3
+      }
+    },
+    "inputs_over_512": 0,
+    "upstream_rows": 1225,
+    "eligible": 1225,
+    "covered": 1225,
+    "coverage": 1.0,
+    "missing_ids": [],
+    "modes": {
+      "pipeline_final_sentences": 1225
+    }
+  },
+  "gold_article": {
+    "status": "run",
+    "path": "C:\\Users\\uzair\\NLP\\team_repo\\retrieval\\evidence\\gold_article_test.jsonl",
+    "conditions": {
+      "test_finetuned_gold_article_fix": {
+        "no_repeat_ngram_size": 3
+      },
+      "test_pretrained_gold_article_fix": {
+        "no_repeat_ngram_size": 3
+      }
+    },
+    "inputs_over_512": 0,
+    "upstream_rows": 1225,
+    "eligible": 1225,
+    "covered": 1225,
+    "coverage": 1.0,
+    "missing_ids": [],
+    "modes": {
+      "pipeline_final_sentences": 1225
+    }
+  },
+  "retrieved_article_matches_gold": {
+    "claims": 1225,
+    "same_article": 880
+  }
+}

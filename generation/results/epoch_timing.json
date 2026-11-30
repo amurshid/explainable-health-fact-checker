@@ -1,0 +1,38 @@
+[
+  {
+    "epoch_index": 1,
+    "step_begin": 0,
+    "train_seconds": 1012.9049987999897,
+    "step_end": 547,
+    "epoch": 1.0,
+    "peak_mem_gib": 5.013460159301758,
+    "eval_seconds": 24.56469160001143,
+    "eval_loss": 2.5034215450286865,
+    "save_seconds": 3.87992399999348,
+    "checkpoint": "checkpoint-547"
+  },
+  {
+    "epoch_index": 2,
+    "step_begin": 547,
+    "train_seconds": 1469.7614826000063,
+    "step_end": 1094,
+    "epoch": 2.0,
+    "peak_mem_gib": 5.026858806610107,
+    "eval_seconds": 25.170529399998486,
+    "eval_loss": 2.4748263359069824,
+    "save_seconds": 2.847365499997977,
+    "checkpoint": "checkpoint-1094"
+  },
+  {
+    "epoch_index": 3,
+    "step_begin": 1094,
+    "train_seconds": 1533.4502428999986,
+    "step_end": 1641,
+    "epoch": 3.0,
+    "peak_mem_gib": 4.992076873779297,
+    "eval_seconds": 24.240384500008076,
+    "eval_loss": 2.469365119934082,
+    "save_seconds": 4.041932899999665,
+    "checkpoint": "checkpoint-1641"
+  }
+]

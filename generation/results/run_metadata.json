@@ -1,0 +1,1261 @@
+{
+  "title": "Explainable Fact-Checking of Public Health Claims: explanation generator (Uzair Dastagir Mohammed)",
+  "pipeline_test": false,
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_total_memory_gib": 8.0,
+    "bf16_native": true,
+    "gpu_free_memory_gib_at_start": 6.9,
+    "cuda_memory_fraction_cap": 0.8007,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "accelerate": "1.15.0",
+    "sentencepiece": "0.2.2",
+    "scikit-learn": "1.6.1",
+    "bert-score": "0.3.13",
+    "rouge-score": "0.1.2",
+    "numpy": "2.1.3",
+    "pins_requested": [
+      "transformers==4.57.1",
+      "tokenizers==0.22.2",
+      "accelerate==1.11.0",
+      "sentencepiece==0.2.1",
+      "scikit-learn==1.8.0",
+      "bert-score==0.3.13",
+      "rouge-score==0.1.2"
+    ],
+    "pin_deviations": {
+      "transformers": "4.57.6",
+      "accelerate": "1.15.0",
+      "sentencepiece": "0.2.2",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "split_manifest_sha256": "cdf06493c08686900106613790467168480d3435c2a91c89bb3b32662a3f4850",
+  "source_archive_sha256": "3f0a5541f4a60c09a138a896621402893ce4b3a37060363d9257010c2c27fc3a",
+  "data_counts": {
+    "train": {
+      "rows": 8745,
+      "true": 4528,
+      "false": 2689,
+      "mixture": 1284,
+      "unproven": 244
+    },
+    "validation": {
+      "rows": 972,
+      "true": 504,
+      "false": 298,
+      "mixture": 143,
+      "unproven": 27
+    },
+    "test": {
+      "rows": 1225,
+      "true": 636,
+      "false": 382,
+      "mixture": 166,
+      "unproven": 41
+    },
+    "total": {
+      "rows": 10942,
+      "true": 5668,
+      "false": 3369,
+      "mixture": 1593,
+      "unproven": 312
+    }
+  },
+  "exclusions": {
+    "unresolved_tsv_record": 11,
+    "reviewed_claim_article_mismatch": 1,
+    "duplicate_group_conflict": 4,
+    "holdout_overlap": 83
+  },
+  "token_coverage": {
+    "train": {
+      "n": 8745,
+      "input": {
+        "median": 150.0,
+        "p95": 277.7999999999993,
+        "p99": 402.5599999999995,
+        "max": 798
+      },
+      "target": {
+        "median": 54.0,
+        "p95": 376.7999999999993,
+        "p99": 546.119999999999,
+        "max": 943
+      },
+      "inputs_over_512": 30,
+      "targets_over_960": 0,
+      "ids_inputs_over_512": [
+        "37893",
+        "37788",
+        "37019",
+        "27707",
+        "37720",
+        "36627",
+        "35577",
+        "37749",
+        "35982",
+        "37767",
+        "37618",
+        "37832",
+        "37879",
+        "36346",
+        "37611",
+        "37711",
+        "37536",
+        "36061",
+        "37890",
+        "37944",
+        "36062",
+        "37864",
+        "36615",
+        "36307",
+        "37934",
+        "36207",
+        "33072",
+        "37613",
+        "36577",
+        "37504"
+      ]
+    },
+    "validation": {
+      "n": 972,
+      "input": {
+        "median": 149.0,
+        "p95": 275.3499999999998,
+        "p99": 347.15999999999985,
+        "max": 511
+      },
+      "target": {
+        "median": 53.0,
+        "p95": 340.3499999999998,
+        "p99": 480.5099999999993,
+        "max": 755
+      },
+      "inputs_over_512": 0,
+      "targets_over_960": 0,
+      "ids_inputs_over_512": []
+    },
+    "test": {
+      "n": 1225,
+      "input": {
+        "median": 148.0,
+        "p95": 260.39999999999986,
+        "p99": 372.15999999999985,
+        "max": 642
+      },
+      "target": {
+        "median": 54.0,
+        "p95": 355.0,
+        "p99": 575.76,
+        "max": 857
+      },
+      "inputs_over_512": 2,
+      "targets_over_960": 0,
+      "ids_inputs_over_512": [
+        "37974",
+        "36135"
+      ]
+    }
+  },
+  "smoke_check": {
+    "longest_input_claim_id": "27707",
+    "longest_input_tokens": 798,
+    "longest_target_claim_id": "10278",
+    "longest_target_tokens": 943,
+    "decoded_source": "Explain the claim using only the evidence. State what is supported or uncertain. Claim: \"The money the Clinton Foundation took from from foreign governments while Hillary Clinton was secretary of state \"\"is clearly illegal. ... The Constitution says you can’t take this stuff.\" Evidence: 1. Our ruling Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. 2. It is clearly illegal. ... The Constitution says you can’t take this stuff.\"\" 3. He continued, \"\"My point is they took money from foreign governments while she was secretary of State. Explanation:</s>",
+    "decoded_target": "\"Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. It is clearly illegal. ... The Constitution says you can’t take this stuff.\"\" A clause in the Constitution does prohibit U.S. officials such as former Secretary of State Hillary Clinton from receiving gifts, or emoluments, from foreign governments. But the gifts in this case were donations from foreign governments that went to the Clinton Foundation, not Hillary Clinton. She was not part of the foundation her husband founded while she was secretary of state. Does that violate the Constitution? Some libertarian-minded constitutional law experts say it very well could. Others are skeptical. What’s clear is there is room for ambiguity, and the donations are anything but \"\"clearly illegal.\"\" The reality is this a hazy part of U.S. constitutional law.",
+    "original_target": "\"Gingrich said the Clinton Foundation \"\"took money from from foreign governments while (Hillary Clinton) was secretary of state. It is clearly illegal. … The Constitution says you can’t take this stuff.\"\" A clause in the Constitution does prohibit U.S. officials such as former Secretary of State Hillary Clinton from receiving gifts, or emoluments, from foreign governments. But the gifts in this case were donations from foreign governments that went to the Clinton Foundation, not Hillary Clinton. She was not part of the foundation her husband founded while she was secretary of state. Does that violate the Constitution? Some libertarian-minded constitutional law experts say it very well could. Others are skeptical. What’s clear is there is room for ambiguity, and the donations are anything but \"\"clearly illegal.\"\" The reality is this a hazy part of U.S. constitutional law.",
+    "target_padding": {
+      "label_lengths": [
+        193,
+        349
+      ],
+      "padded_positions_minus100": 156
+    },
+    "worst_case_batches": [
+      {
+        "shapes": {
+          "input_ids": [
+            2,
+            512
+          ],
+          "attention_mask": [
+            2,
+            512
+          ],
+          "labels": [
+            2,
+            943
+          ],
+          "decoder_input_ids": [
+            2,
+            943
+          ]
+        },
+        "loss": 3.630850076675415
+      }
+    ],
+    "worst_case_peak_mem_gib": 2.2548131942749023,
+    "one_update_train_loss": 3.247422933578491,
+    "parameters_changed": true,
+    "one_update_peak_mem_gib": 4.753265857696533,
+    "one_generation": {
+      "claim_id": "9851",
+      "text": "The story did a good job of explaining that neither of the two approaches compared were new and that the point of the study was to determine how the two sites compare in terms of their use. The underlying weakness of the study, that it is not a controlled trial, may mean that the patients who had the wrist approach had something else about them that helped to reduce risk.",
+      "capped": false,
+      "seconds": 2.3102855999895837
+    },
+    "batch_settings": {
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "per_device_eval_batch_size": 2
+    },
+    "status": "passed"
+  },
+  "training": {
+    "model": "google/flan-t5-base",
+    "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "tokenizer": "T5TokenizerFast",
+    "parameters_total": 247577856,
+    "parameters_trainable": 247577856,
+    "batch_settings": {
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "per_device_eval_batch_size": 2
+    },
+    "effective_batch": 16,
+    "bf16": true,
+    "seeds": {
+      "set_seed": 42,
+      "seed": 42,
+      "data_seed": 42
+    },
+    "training_args": {
+      "output_dir": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run",
+      "overwrite_output_dir": false,
+      "do_train": false,
+      "do_eval": true,
+      "do_predict": false,
+      "eval_strategy": "epoch",
+      "prediction_loss_only": true,
+      "per_device_train_batch_size": 2,
+      "per_device_eval_batch_size": 2,
+      "per_gpu_train_batch_size": null,
+      "per_gpu_eval_batch_size": null,
+      "gradient_accumulation_steps": 8,
+      "eval_accumulation_steps": null,
+      "eval_delay": 0,
+      "torch_empty_cache_steps": null,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.01,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "max_grad_norm": 1.0,
+      "num_train_epochs": 3,
+      "max_steps": -1,
+      "lr_scheduler_type": "linear",
+      "lr_scheduler_kwargs": null,
+      "warmup_ratio": 0.05,
+      "warmup_steps": 0,
+      "log_level": "passive",
+      "log_level_replica": "warning",
+      "log_on_each_node": true,
+      "logging_dir": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\runs\\Nov24_16-24-38_Nitro",
+      "logging_strategy": "steps",
+      "logging_first_step": false,
+      "logging_steps": 25,
+      "logging_nan_inf_filter": true,
+      "save_strategy": "epoch",
+      "save_steps": 500,
+      "save_total_limit": 3,
+      "save_safetensors": true,
+      "save_on_each_node": false,
+      "save_only_model": false,
+      "restore_callback_states_from_checkpoint": false,
+      "no_cuda": false,
+      "use_cpu": false,
+      "use_mps_device": false,
+      "seed": 42,
+      "data_seed": 42,
+      "jit_mode_eval": false,
+      "bf16": true,
+      "fp16": false,
+      "fp16_opt_level": "O1",
+      "half_precision_backend": "auto",
+      "bf16_full_eval": false,
+      "fp16_full_eval": false,
+      "tf32": null,
+      "local_rank": 0,
+      "ddp_backend": null,
+      "tpu_num_cores": null,
+      "tpu_metrics_debug": false,
+      "debug": [],
+      "dataloader_drop_last": false,
+      "eval_steps": null,
+      "dataloader_num_workers": 0,
+      "dataloader_prefetch_factor": null,
+      "past_index": -1,
+      "run_name": null,
+      "disable_tqdm": false,
+      "remove_unused_columns": true,
+      "label_names": null,
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss",
+      "greater_is_better": false,
+      "ignore_data_skip": false,
+      "fsdp": [],
+      "fsdp_min_num_params": 0,
+      "fsdp_config": {
+        "min_num_params": 0,
+        "xla": false,
+        "xla_fsdp_v2": false,
+        "xla_fsdp_grad_ckpt": false
+      },
+      "fsdp_transformer_layer_cls_to_wrap": null,
+      "accelerator_config": {
+        "split_batches": false,
+        "dispatch_batches": null,
+        "even_batches": true,
+        "use_seedable_sampler": true,
+        "non_blocking": false,
+        "gradient_accumulation_kwargs": null
+      },
+      "parallelism_config": null,
+      "deepspeed": null,
+      "label_smoothing_factor": 0.0,
+      "optim": "adamw_torch",
+      "optim_args": null,
+      "adafactor": false,
+      "group_by_length": false,
+      "length_column_name": "length",
+      "report_to": [],
+      "project": "huggingface",
+      "trackio_space_id": "trackio",
+      "ddp_find_unused_parameters": null,
+      "ddp_bucket_cap_mb": null,
+      "ddp_broadcast_buffers": null,
+      "dataloader_pin_memory": true,
+      "dataloader_persistent_workers": false,
+      "skip_memory_metrics": true,
+      "use_legacy_prediction_loop": false,
+      "push_to_hub": false,
+      "resume_from_checkpoint": null,
+      "hub_model_id": null,
+      "hub_strategy": "every_save",
+      "hub_token": "<HUB_TOKEN>",
+      "hub_private_repo": null,
+      "hub_always_push": false,
+      "hub_revision": null,
+      "gradient_checkpointing": true,
+      "gradient_checkpointing_kwargs": null,
+      "include_inputs_for_metrics": false,
+      "include_for_metrics": [],
+      "eval_do_concat_batches": true,
+      "fp16_backend": "auto",
+      "push_to_hub_model_id": null,
+      "push_to_hub_organization": null,
+      "push_to_hub_token": "<PUSH_TO_HUB_TOKEN>",
+      "mp_parameters": "",
+      "auto_find_batch_size": false,
+      "full_determinism": false,
+      "torchdynamo": null,
+      "ray_scope": "last",
+      "ddp_timeout": 1800,
+      "torch_compile": false,
+      "torch_compile_backend": null,
+      "torch_compile_mode": null,
+      "include_tokens_per_second": false,
+      "include_num_input_tokens_seen": "no",
+      "neftune_noise_alpha": null,
+      "optim_target_modules": null,
+      "batch_eval_metrics": false,
+      "eval_on_start": false,
+      "use_liger_kernel": false,
+      "liger_kernel_config": null,
+      "eval_use_gather_object": false,
+      "average_tokens_across_devices": true,
+      "sortish_sampler": false,
+      "predict_with_generate": false,
+      "generation_max_length": null,
+      "generation_num_beams": null,
+      "generation_config": null
+    },
+    "resumed_from": null,
+    "epochs_completed": 3,
+    "global_steps": 1641,
+    "max_epochs": 3,
+    "stopped_early": false,
+    "epochs": [
+      {
+        "epoch": 1,
+        "step": 547,
+        "checkpoint": "checkpoint-547",
+        "eval_loss": 2.5034215450286865,
+        "mean_logged_train_loss_this_epoch": 2.807004761904762,
+        "train_seconds": 1012.9049987999897,
+        "eval_seconds": 24.56469160001143,
+        "save_seconds": 3.87992399999348,
+        "peak_mem_gib": 5.013460159301758
+      },
+      {
+        "epoch": 2,
+        "step": 1094,
+        "checkpoint": "checkpoint-1094",
+        "eval_loss": 2.4748263359069824,
+        "mean_logged_train_loss_this_epoch": 2.6868954545454544,
+        "train_seconds": 1469.7614826000063,
+        "eval_seconds": 25.170529399998486,
+        "save_seconds": 2.847365499997977,
+        "peak_mem_gib": 5.026858806610107
+      },
+      {
+        "epoch": 3,
+        "step": 1641,
+        "checkpoint": "checkpoint-1641",
+        "eval_loss": 2.469365119934082,
+        "mean_logged_train_loss_this_epoch": 2.638963636363637,
+        "train_seconds": 1533.4502428999986,
+        "eval_seconds": 24.240384500008076,
+        "save_seconds": 4.041932899999665,
+        "peak_mem_gib": 4.992076873779297
+      }
+    ],
+    "best_checkpoint": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\checkpoint-1641",
+    "best_epoch": 3,
+    "best_eval_loss": 2.469365119934082,
+    "epoch1_checkpoint": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\checkpoint-547",
+    "train_runtime_reported": 4102.0731,
+    "wall_seconds_trainer_train": 4102.332791499997,
+    "wall_time_note": "wall time of trainer.train(): training + per-epoch evaluation + checkpoint saving + best-model reload",
+    "selected_model_dir": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+    "split_manifest_sha256": "cdf06493c08686900106613790467168480d3435c2a91c89bb3b32662a3f4850"
+  },
+  "generation": {
+    "test_pretrained_known": {
+      "n": 1225,
+      "seconds": 650.8300511000125,
+      "examples_per_second": 1.8822117969653422,
+      "generated_tokens_total": 50407,
+      "tokens_per_second": 77.45032657112817,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 5,
+      "generated_token_median": 23.0,
+      "generated_token_max": 960,
+      "condition": "test_pretrained_known",
+      "split": "test",
+      "model": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "test_finetuned_known": {
+      "n": 1225,
+      "seconds": 7279.1495268,
+      "examples_per_second": 0.1682888908230086,
+      "generated_tokens_total": 412294,
+      "tokens_per_second": 56.64040812488287,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 345,
+      "generated_token_median": 44.0,
+      "generated_token_max": 960,
+      "condition": "test_finetuned_known",
+      "split": "test",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "valsub_finetuned_baseline": {
+      "n": 300,
+      "seconds": 1783.0206995000044,
+      "examples_per_second": 0.16825379541814975,
+      "generated_tokens_total": 125903,
+      "tokens_per_second": 70.61219201510436,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 107,
+      "generated_token_median": 72.5,
+      "generated_token_max": 960,
+      "condition": "valsub_finetuned_baseline",
+      "split": "validation",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {},
+      "eligible_n": 300,
+      "subset": "fixed random subset"
+    },
+    "valsub_finetuned_nrng3": {
+      "n": 300,
+      "seconds": 293.0643703999958,
+      "examples_per_second": 1.02366589152594,
+      "generated_tokens_total": 19271,
+      "tokens_per_second": 65.75688465198796,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 43.0,
+      "generated_token_max": 275,
+      "condition": "valsub_finetuned_nrng3",
+      "split": "validation",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 300,
+      "subset": "fixed random subset"
+    },
+    "valsub_finetuned_nrng4": {
+      "n": 300,
+      "seconds": 332.86978429999726,
+      "examples_per_second": 0.9012533253232335,
+      "generated_tokens_total": 21046,
+      "tokens_per_second": 63.225924949175905,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 4
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 45.5,
+      "generated_token_max": 383,
+      "condition": "valsub_finetuned_nrng4",
+      "split": "validation",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 4
+      },
+      "eligible_n": 300,
+      "subset": "fixed random subset"
+    },
+    "valsub_finetuned_reppen1p2": {
+      "n": 300,
+      "seconds": 1720.1788945000008,
+      "examples_per_second": 0.17440046553251085,
+      "generated_tokens_total": 116009,
+      "tokens_per_second": 67.44007868653684,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "repetition_penalty": 1.2
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 99,
+      "generated_token_median": 62.5,
+      "generated_token_max": 960,
+      "condition": "valsub_finetuned_reppen1p2",
+      "split": "validation",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "repetition_penalty": 1.2
+      },
+      "eligible_n": 300,
+      "subset": "fixed random subset"
+    },
+    "test_pretrained_known_fix": {
+      "n": 1225,
+      "seconds": 359.45870399998967,
+      "examples_per_second": 3.4079018990733223,
+      "generated_tokens_total": 33971,
+      "tokens_per_second": 94.50598809258761,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 22.0,
+      "generated_token_max": 189,
+      "condition": "test_pretrained_known_fix",
+      "split": "test",
+      "model": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    },
+    "test_finetuned_known_fix": {
+      "n": 1225,
+      "seconds": 1089.6718627999944,
+      "examples_per_second": 1.1241916413738258,
+      "generated_tokens_total": 69478,
+      "tokens_per_second": 63.76047906887401,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 38.0,
+      "generated_token_max": 333,
+      "condition": "test_finetuned_known_fix",
+      "split": "test",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "known_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    },
+    "test_finetuned_retrieved_fix": {
+      "n": 1225,
+      "seconds": 1203.3686168999993,
+      "examples_per_second": 1.0179756915679963,
+      "generated_tokens_total": 71986,
+      "tokens_per_second": 59.82040663935819,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 39.0,
+      "generated_token_max": 440,
+      "condition": "test_finetuned_retrieved_fix",
+      "split": "test",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "ahnaf_retrieved",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    },
+    "test_pretrained_retrieved_fix": {
+      "n": 1225,
+      "seconds": 394.2041341000004,
+      "examples_per_second": 3.1075270247907802,
+      "generated_tokens_total": 34080,
+      "tokens_per_second": 86.45267020805697,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 22.0,
+      "generated_token_max": 201,
+      "condition": "test_pretrained_retrieved_fix",
+      "split": "test",
+      "model": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "evidence_source": "ahnaf_retrieved",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    },
+    "test_finetuned_gold_article_fix": {
+      "n": 1225,
+      "seconds": 1162.1369531000018,
+      "examples_per_second": 1.0540926323118036,
+      "generated_tokens_total": 70800,
+      "tokens_per_second": 60.922251728714855,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 38.0,
+      "generated_token_max": 440,
+      "condition": "test_finetuned_gold_article_fix",
+      "split": "test",
+      "model": "C:\\Users\\uzair\\NLP\\runs\\uzair_flant5_run\\selected_model",
+      "revision": null,
+      "evidence_source": "ahnaf_gold_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    },
+    "test_pretrained_gold_article_fix": {
+      "n": 1225,
+      "seconds": 395.1861745999995,
+      "examples_per_second": 3.099804797675231,
+      "generated_tokens_total": 34621,
+      "tokens_per_second": 87.60680971454218,
+      "batch_size": 4,
+      "oom_batch_splits": 0,
+      "gen_kwargs": {
+        "do_sample": false,
+        "num_beams": 4,
+        "length_penalty": 1.0,
+        "max_new_tokens": 960,
+        "no_repeat_ngram_size": 3
+      },
+      "blank_outputs": 0,
+      "length_capped_outputs": 0,
+      "generated_token_median": 23.0,
+      "generated_token_max": 201,
+      "condition": "test_pretrained_gold_article_fix",
+      "split": "test",
+      "model": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "evidence_source": "ahnaf_gold_article",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "decoding_override": {
+        "no_repeat_ngram_size": 3
+      },
+      "eligible_n": 1225,
+      "subset": null
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 4,
+    "length_penalty": 1.0,
+    "max_new_tokens": 960
+  },
+  "scoring": {
+    "test_pretrained_known": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 10,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_finetuned_known": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 400,
+      "blank_predictions_scored_zero": 0
+    },
+    "valsub_finetuned_baseline": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 3,
+      "predictions_over_capacity": 123,
+      "blank_predictions_scored_zero": 0
+    },
+    "valsub_finetuned_nrng3": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 3,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "valsub_finetuned_nrng4": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 3,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "valsub_finetuned_reppen1p2": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 3,
+      "predictions_over_capacity": 112,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_pretrained_known_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_finetuned_known_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_finetuned_retrieved_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_pretrained_retrieved_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_finetuned_gold_article_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    },
+    "test_pretrained_gold_article_fix": {
+      "hash": "roberta-large_L17_no-idf_version=0.3.12(hug_trans=4.57.6)_fast-tokenizer",
+      "settings": {
+        "model_type": "roberta-large",
+        "num_layers": 17,
+        "idf": false,
+        "rescale_with_baseline": false,
+        "use_fast_tokenizer": true,
+        "return_hash": true,
+        "batch_size": 32
+      },
+      "bert_score_module_version": "0.3.12",
+      "bert_score_installed_version": "0.3.13",
+      "token_capacity": 512,
+      "references_over_capacity": 16,
+      "predictions_over_capacity": 0,
+      "blank_predictions_scored_zero": 0
+    }
+  },
+  "retrieved_condition": {
+    "retrieved": {
+      "status": "run",
+      "path": "C:\\Users\\uzair\\NLP\\team_repo\\retrieval\\evidence\\retrieved_test.jsonl",
+      "conditions": {
+        "test_finetuned_retrieved_fix": {
+          "no_repeat_ngram_size": 3
+        },
+        "test_pretrained_retrieved_fix": {
+          "no_repeat_ngram_size": 3
+        }
+      },
+      "inputs_over_512": 0,
+      "upstream_rows": 1225,
+      "eligible": 1225,
+      "covered": 1225,
+      "coverage": 1.0,
+      "missing_ids": [],
+      "modes": {
+        "pipeline_final_sentences": 1225
+      }
+    },
+    "gold_article": {
+      "status": "run",
+      "path": "C:\\Users\\uzair\\NLP\\team_repo\\retrieval\\evidence\\gold_article_test.jsonl",
+      "conditions": {
+        "test_finetuned_gold_article_fix": {
+          "no_repeat_ngram_size": 3
+        },
+        "test_pretrained_gold_article_fix": {
+          "no_repeat_ngram_size": 3
+        }
+      },
+      "inputs_over_512": 0,
+      "upstream_rows": 1225,
+      "eligible": 1225,
+      "covered": 1225,
+      "coverage": 1.0,
+      "missing_ids": [],
+      "modes": {
+        "pipeline_final_sentences": 1225
+      }
+    },
+    "retrieved_article_matches_gold": {
+      "claims": 1225,
+      "same_article": 880
+    }
+  },
+  "decoding_fix": {
+    "status": "selected",
+    "rule": "max validation-subset mean BERTScore F1; ties -> fewer length-capped",
+    "validation_subset_n": 300,
+    "selected": "nrng3",
+    "selected_override": {
+      "no_repeat_ngram_size": 3
+    },
+    "candidates": [
+      {
+        "candidate": "baseline",
+        "override": {},
+        "n": 300,
+        "bertscore_precision": 0.8373607345422109,
+        "bertscore_recall": 0.860652157664299,
+        "bertscore_f1": 0.847786368727684,
+        "rouge1_precision": 0.26601499367735254,
+        "rouge1_recall": 0.3533567263690695,
+        "rouge1_f1": 0.23377306787859822,
+        "rouge2_precision": 0.11076924408062898,
+        "rouge2_recall": 0.13975261624285176,
+        "rouge2_f1": 0.09406374351664418,
+        "rougeL_precision": 0.20029348653587378,
+        "rougeL_recall": 0.287903628824806,
+        "rougeL_f1": 0.1786613971213663,
+        "length_capped": 107,
+        "blank": 0,
+        "median_tokens": 72.5,
+        "seconds": 1783.0206995000044
+      },
+      {
+        "candidate": "nrng3",
+        "override": {
+          "no_repeat_ngram_size": 3
+        },
+        "n": 300,
+        "bertscore_precision": 0.8904107924302419,
+        "bertscore_recall": 0.8732239172856013,
+        "bertscore_f1": 0.8813889809449513,
+        "rouge1_precision": 0.4562788765573085,
+        "rouge1_recall": 0.33861172247762633,
+        "rouge1_f1": 0.3415829451680913,
+        "rouge2_precision": 0.19250195098518647,
+        "rouge2_recall": 0.13801044386092165,
+        "rouge2_f1": 0.13957797678771375,
+        "rougeL_precision": 0.32202343077681483,
+        "rougeL_recall": 0.2415566965626917,
+        "rougeL_f1": 0.24124186730450503,
+        "length_capped": 0,
+        "blank": 0,
+        "median_tokens": 43.0,
+        "seconds": 293.0643703999958
+      },
+      {
+        "candidate": "nrng4",
+        "override": {
+          "no_repeat_ngram_size": 4
+        },
+        "n": 300,
+        "bertscore_precision": 0.8888289980093638,
+        "bertscore_recall": 0.8729953201611836,
+        "bertscore_f1": 0.8804914345343907,
+        "rouge1_precision": 0.44401887572063514,
+        "rouge1_recall": 0.34494012753585546,
+        "rouge1_f1": 0.34073339750722653,
+        "rouge2_precision": 0.18869368697168754,
+        "rouge2_recall": 0.14186770978173474,
+        "rouge2_f1": 0.14065886179900944,
+        "rougeL_precision": 0.3167356499393447,
+        "rougeL_recall": 0.24955953023764874,
+        "rougeL_f1": 0.24372961529452833,
+        "length_capped": 0,
+        "blank": 0,
+        "median_tokens": 45.5,
+        "seconds": 332.86978429999726
+      },
+      {
+        "candidate": "reppen1p2",
+        "override": {
+          "repetition_penalty": 1.2
+        },
+        "n": 300,
+        "bertscore_precision": 0.8426995692650477,
+        "bertscore_recall": 0.8622754295667012,
+        "bertscore_f1": 0.85137531042099,
+        "rouge1_precision": 0.279733984423851,
+        "rouge1_recall": 0.3533100868589331,
+        "rouge1_f1": 0.24042052094982494,
+        "rouge2_precision": 0.11370729981193566,
+        "rouge2_recall": 0.1406796015894343,
+        "rouge2_f1": 0.09510541514487186,
+        "rougeL_precision": 0.20784971866727595,
+        "rougeL_recall": 0.28472250979755226,
+        "rougeL_f1": 0.18164671888854297,
+        "length_capped": 99,
+        "blank": 0,
+        "median_tokens": 62.5,
+        "seconds": 1720.1788945000008
+      }
+    ]
+  },
+  "outputs": [
+    "logs\\aggregate_scores_before_fix.csv",
+    "logs\\environment.json",
+    "logs\\epoch_timing.json",
+    "logs\\generation_test_finetuned_gold_article_fix.log",
+    "logs\\generation_test_finetuned_known.log",
+    "logs\\generation_test_finetuned_known_fix.log",
+    "logs\\generation_test_finetuned_retrieved_fix.log",
+    "logs\\generation_test_pretrained_gold_article_fix.log",
+    "logs\\generation_test_pretrained_known.log",
+    "logs\\generation_test_pretrained_known_fix.log",
+    "logs\\generation_test_pretrained_retrieved_fix.log",
+    "logs\\generation_valsub_finetuned_baseline.log",
+    "logs\\generation_valsub_finetuned_nrng3.log",
+    "logs\\generation_valsub_finetuned_nrng4.log",
+    "logs\\generation_valsub_finetuned_reppen1p2.log",
+    "logs\\nbconvert_ahnaf_baseline.log",
+    "logs\\nbconvert_ahnaf_evidence.log",
+    "logs\\nbconvert_attempt3_generation.log",
+    "logs\\nbconvert_attempt4_scoring.log",
+    "logs\\nbconvert_team_repo.log",
+    "logs\\smoke_check.json",
+    "logs\\token_coverage_known_article.json",
+    "logs\\training_record.json",
+    "predictions\\test_finetuned_gold_article_fix.generation.json",
+    "predictions\\test_finetuned_gold_article_fix.jsonl",
+    "predictions\\test_finetuned_gold_article_fix.raw.jsonl",
+    "predictions\\test_finetuned_gold_article_fix.scoring.json",
+    "predictions\\test_finetuned_known.generation.json",
+    "predictions\\test_finetuned_known.jsonl",
+    "predictions\\test_finetuned_known.raw.jsonl",
+    "predictions\\test_finetuned_known.scoring.json",
+    "predictions\\test_finetuned_known_fix.generation.json",
+    "predictions\\test_finetuned_known_fix.jsonl",
+    "predictions\\test_finetuned_known_fix.raw.jsonl",
+    "predictions\\test_finetuned_known_fix.scoring.json",
+    "predictions\\test_finetuned_retrieved_fix.generation.json",
+    "predictions\\test_finetuned_retrieved_fix.jsonl",
+    "predictions\\test_finetuned_retrieved_fix.raw.jsonl",
+    "predictions\\test_finetuned_retrieved_fix.scoring.json",
+    "predictions\\test_pretrained_gold_article_fix.generation.json",
+    "predictions\\test_pretrained_gold_article_fix.jsonl",
+    "predictions\\test_pretrained_gold_article_fix.raw.jsonl",
+    "predictions\\test_pretrained_gold_article_fix.scoring.json",
+    "predictions\\test_pretrained_known.generation.json",
+    "predictions\\test_pretrained_known.jsonl",
+    "predictions\\test_pretrained_known.raw.jsonl",
+    "predictions\\test_pretrained_known.scoring.json",
+    "predictions\\test_pretrained_known_fix.generation.json",
+    "predictions\\test_pretrained_known_fix.jsonl",
+    "predictions\\test_pretrained_known_fix.raw.jsonl",
+    "predictions\\test_pretrained_known_fix.scoring.json",
+    "predictions\\test_pretrained_retrieved_fix.generation.json",
+    "predictions\\test_pretrained_retrieved_fix.jsonl",
+    "predictions\\test_pretrained_retrieved_fix.raw.jsonl",
+    "predictions\\test_pretrained_retrieved_fix.scoring.json",
+    "predictions\\valsub_finetuned_baseline.generation.json",
+    "predictions\\valsub_finetuned_baseline.jsonl",
+    "predictions\\valsub_finetuned_baseline.raw.jsonl",
+    "predictions\\valsub_finetuned_baseline.scoring.json",
+    "predictions\\valsub_finetuned_nrng3.generation.json",
+    "predictions\\valsub_finetuned_nrng3.jsonl",
+    "predictions\\valsub_finetuned_nrng3.raw.jsonl",
+    "predictions\\valsub_finetuned_nrng3.scoring.json",
+    "predictions\\valsub_finetuned_nrng4.generation.json",
+    "predictions\\valsub_finetuned_nrng4.jsonl",
+    "predictions\\valsub_finetuned_nrng4.raw.jsonl",
+    "predictions\\valsub_finetuned_nrng4.scoring.json",
+    "predictions\\valsub_finetuned_reppen1p2.generation.json",
+    "predictions\\valsub_finetuned_reppen1p2.jsonl",
+    "predictions\\valsub_finetuned_reppen1p2.raw.jsonl",
+    "predictions\\valsub_finetuned_reppen1p2.scoring.json",
+    "results\\aggregate_scores.csv",
+    "results\\aggregate_scores.json",
+    "results\\copy_and_support_diagnostics.json",
+    "results\\decoding_fix_selection.json",
+    "results\\diagnostic_uncapped_subset_paired.json",
+    "results\\f1_by_condition.png",
+    "results\\loss_curve.png",
+    "results\\paired_comparisons.csv",
+    "results\\qualitative_review.json",
+    "results\\retrieval_comparison.png",
+    "results\\retrieval_condition_status.json",
+    "results\\retrieval_correct_vs_wrong_article.csv",
+    "results\\scorer_settings.json",
+    "results\\summary_tables.md",
+    "run_metadata.json"
+  ]
+}
