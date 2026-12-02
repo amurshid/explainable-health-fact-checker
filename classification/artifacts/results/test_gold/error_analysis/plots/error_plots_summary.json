@@ -1,0 +1,104 @@
+{
+  "optimalTemperature": 1.087172,
+  "totalSamples": 1225,
+  "totalErrors": 240,
+  "criticalErrors": 29,
+  "highConfThreshold": 0.8,
+  "lengthClipPercentile": 98.0,
+  "mannWhitneyTests": [
+    {
+      "metric": "Calibrated Confidence",
+      "comparison": "Correct vs. All Errors",
+      "nGroupA": 985,
+      "nGroupB": 240,
+      "medianGroupA": 0.9288,
+      "medianGroupB": 0.6788,
+      "uStatistic": 203577.0,
+      "pValue": 1.3350589707359062e-67,
+      "significantAt005": true
+    },
+    {
+      "metric": "Calibrated Confidence",
+      "comparison": "Correct vs. Critical Errors",
+      "nGroupA": 985,
+      "nGroupB": 29,
+      "medianGroupA": 0.9288,
+      "medianGroupB": 0.6467,
+      "uStatistic": 24352.0,
+      "pValue": 9.307610107990107e-11,
+      "significantAt005": true
+    },
+    {
+      "metric": "Claim Word Count",
+      "comparison": "Correct vs. All Errors",
+      "nGroupA": 985,
+      "nGroupB": 240,
+      "medianGroupA": 10.0,
+      "medianGroupB": 14.0,
+      "uStatistic": 89293.5,
+      "pValue": 3.633873020025469e-09,
+      "significantAt005": true
+    },
+    {
+      "metric": "Claim Word Count",
+      "comparison": "Correct vs. Critical Errors",
+      "nGroupA": 985,
+      "nGroupB": 29,
+      "medianGroupA": 10.0,
+      "medianGroupB": 21.0,
+      "uStatistic": 5474.0,
+      "pValue": 1.2805210962668989e-08,
+      "significantAt005": true
+    },
+    {
+      "metric": "Evidence Word Count",
+      "comparison": "Correct vs. All Errors",
+      "nGroupA": 985,
+      "nGroupB": 240,
+      "medianGroupA": 570.0,
+      "medianGroupB": 749.0,
+      "uStatistic": 84855.0,
+      "pValue": 1.1612944677925916e-11,
+      "significantAt005": true
+    },
+    {
+      "metric": "Evidence Word Count",
+      "comparison": "Correct vs. Critical Errors",
+      "nGroupA": 985,
+      "nGroupB": 29,
+      "medianGroupA": 570.0,
+      "medianGroupB": 846.0,
+      "uStatistic": 10439.0,
+      "pValue": 0.01342245990672818,
+      "significantAt005": true
+    },
+    {
+      "metric": "Evidence Word Count",
+      "comparison": "Correct vs. unproven FN",
+      "nGroupA": 985,
+      "nGroupB": 23,
+      "medianGroupA": 570.0,
+      "medianGroupB": 746.0,
+      "uStatistic": 7566.0,
+      "pValue": 0.006430081539531089,
+      "significantAt005": true
+    }
+  ],
+  "artifacts": [
+    {
+      "artifactId": "confidencePlot",
+      "fileName": "error_confidence_distribution.png",
+      "sizeKb": 254.66
+    },
+    {
+      "artifactId": "textLengthPlot",
+      "fileName": "error_text_length_diagnostics.png",
+      "sizeKb": 182.06
+    },
+    {
+      "artifactId": "confusionPairsPlot",
+      "fileName": "error_confusion_pairs_breakdown.png",
+      "sizeKb": 322.98
+    }
+  ]
+}

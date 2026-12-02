@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "strictFp32Verified": true,
+  "differentialAdamWVerified": true,
+  "resumableCheckpointVerified": true,
+  "cacheReloadVerified": true,
+  "smokeValMacroF1": 0.166667,
+  "smokeValUnweightedLogLoss": 1.224235,
+  "smokeGradNormMean": 15.944285
+}

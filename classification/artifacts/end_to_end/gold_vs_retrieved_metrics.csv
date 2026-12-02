@@ -1,0 +1,20 @@
+group,metric,goldEvidence,retrievedEvidence,deltaAbsolute,deltaRelativePct,betterDirection
+Overall,Macro-F1 (Primary),0.670527,0.508287,-0.16224,-24.2,higher
+Overall,Macro-Precision,0.667733,0.511801,-0.155932,-23.35,higher
+Overall,Macro-Recall,0.676814,0.517074,-0.15974,-23.6,higher
+Overall,MCC,0.688962,0.450171,-0.238791,-34.66,higher
+Overall,Macro PR-AUC,0.718586,0.556857,-0.161729,-22.51,higher
+Overall,Weighted-F1,0.810241,0.659916,-0.150325,-18.55,higher
+Overall,Micro-F1,0.804082,0.666939,-0.137143,-17.06,higher
+Calibration,Unweighted Log-Loss,0.536743,0.909484,0.372741,69.44,lower
+Calibration,ECE (15 bins),0.058448,0.106821,0.048373,82.76,lower
+Critical Errors,Inversion Rate (All %),2.37,9.39,7.02,296.2,lower
+Critical Errors,Inversion Rate (T/F %),2.85,11.3,8.45,296.49,lower
+Per-Class F1,F1: false,0.808729,0.611694,-0.197035,-24.36,higher
+Per-Class F1,F1: mixture,0.51087,0.252308,-0.258562,-50.61,higher
+Per-Class F1,F1: true,0.91251,0.814978,-0.097532,-10.69,higher
+Per-Class F1,F1: unproven,0.45,0.354167,-0.095833,-21.3,higher
+Per-Class PR-AUC,PR-AUC: false,0.902866,0.731747,-0.171119,-18.95,higher
+Per-Class PR-AUC,PR-AUC: mixture,0.497554,0.27524,-0.222314,-44.68,higher
+Per-Class PR-AUC,PR-AUC: true,0.979205,0.897727,-0.081478,-8.32,higher
+Per-Class PR-AUC,PR-AUC: unproven,0.494718,0.322711,-0.172007,-34.77,higher

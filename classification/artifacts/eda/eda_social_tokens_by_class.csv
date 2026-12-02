@@ -1,0 +1,5 @@
+label,trainCount,anySocialCount,anySocialPct,handlePct,hashtagPct,claimSocialPct,mainTextSocialPct
+false,2689,230,8.55,6.43,4.61,0.26,8.52
+mixture,1284,120,9.35,7.48,4.52,0.08,9.35
+true,4528,212,4.68,3.64,2.01,0.11,4.68
+unproven,244,49,20.08,17.62,9.43,0.41,20.08

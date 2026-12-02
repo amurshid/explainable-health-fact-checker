@@ -1,0 +1,57 @@
+{
+  "modulePath": "/content/drive/MyDrive/eds6352-final/classification/inference.py",
+  "sampleCount": 5,
+  "tolerance": 0.0001,
+  "labelMatchCount": 5,
+  "maxAbsProbDiff": 7.687565408143193e-07,
+  "meanLatencyMs": 36.51099200014869,
+  "medianLatencyMs": 31.38861600018572,
+  "passed": true,
+  "samples": [
+    {
+      "claim_id": "29558",
+      "trueLabel": "false",
+      "batchPredLabel": "mixture",
+      "modulePredLabel": "mixture",
+      "labelMatch": true,
+      "maxProbAbsDiff": 4.6e-07,
+      "latencyMs": 51.15
+    },
+    {
+      "claim_id": "9309",
+      "trueLabel": "mixture",
+      "batchPredLabel": "mixture",
+      "modulePredLabel": "mixture",
+      "labelMatch": true,
+      "maxProbAbsDiff": 7.7e-07,
+      "latencyMs": 29.54
+    },
+    {
+      "claim_id": "3632",
+      "trueLabel": "true",
+      "batchPredLabel": "true",
+      "modulePredLabel": "true",
+      "labelMatch": true,
+      "maxProbAbsDiff": 3.6e-07,
+      "latencyMs": 27.64
+    },
+    {
+      "claim_id": "34656",
+      "trueLabel": "unproven",
+      "batchPredLabel": "unproven",
+      "modulePredLabel": "unproven",
+      "labelMatch": true,
+      "maxProbAbsDiff": 2.5e-07,
+      "latencyMs": 31.39
+    },
+    {
+      "claim_id": "8416",
+      "trueLabel": "true",
+      "batchPredLabel": "true",
+      "modulePredLabel": "true",
+      "labelMatch": true,
+      "maxProbAbsDiff": 3.2e-07,
+      "latencyMs": 42.83
+    }
+  ]
+}

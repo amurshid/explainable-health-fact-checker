@@ -1,0 +1,123 @@
+{
+  "numSamples": 1225,
+  "labelsOrder": [
+    "false",
+    "mixture",
+    "true",
+    "unproven"
+  ],
+  "macroF1": 0.6705272314772428,
+  "macroPrecision": 0.6677330324833723,
+  "macroRecall": 0.6768138177234589,
+  "microPrecision": 0.8040816326530612,
+  "microRecall": 0.8040816326530612,
+  "microF1": 0.8040816326530612,
+  "weightedF1": 0.8102411262738738,
+  "mcc": 0.6889615376737497,
+  "macroPrAuc": 0.7174552798283567,
+  "unweightedLogLoss": 0.541021711119711,
+  "ece": 0.07658896904200947,
+  "criticalErrorCount": 29,
+  "criticalErrorRatePct": 2.3673,
+  "criticalErrorBreakdown": {
+    "falseAsTrue": 11,
+    "trueAsFalse": 18
+  },
+  "perClass": {
+    "false": {
+      "precision": 0.7934508816120907,
+      "recall": 0.824607329842932,
+      "f1": 0.8087291399229781,
+      "prAuc": 0.9028130656557651,
+      "support": 382
+    },
+    "mixture": {
+      "precision": 0.46534653465346537,
+      "recall": 0.5662650602409639,
+      "f1": 0.5108695652173914,
+      "prAuc": 0.49713363919468895,
+      "support": 166
+    },
+    "true": {
+      "precision": 0.9505962521294719,
+      "recall": 0.8773584905660378,
+      "f1": 0.9125102207686018,
+      "prAuc": 0.9791041006426624,
+      "support": 636
+    },
+    "unproven": {
+      "precision": 0.46153846153846156,
+      "recall": 0.43902439024390244,
+      "f1": 0.45,
+      "prAuc": 0.49077031382031,
+      "support": 41
+    }
+  },
+  "confusionMatrixRowNormalizedPct": [
+    [
+      82.5,
+      12.8,
+      2.9,
+      1.8
+    ],
+    [
+      27.1,
+      56.6,
+      10.2,
+      6.0
+    ],
+    [
+      2.8,
+      8.8,
+      87.7,
+      0.6
+    ],
+    [
+      46.3,
+      7.3,
+      2.4,
+      43.9
+    ]
+  ],
+  "confusionMatrixCountsInternal": [
+    [
+      315,
+      49,
+      11,
+      7
+    ],
+    [
+      45,
+      94,
+      17,
+      10
+    ],
+    [
+      18,
+      56,
+      558,
+      4
+    ],
+    [
+      19,
+      3,
+      1,
+      18
+    ]
+  ],
+  "auxiliaryAccuracyDoNotUseForDecisions": 0.8040816326530612,
+  "metadata": {
+    "stage": "step_5_1_test_gold_raw",
+    "championExpName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+    "bestEpoch": 3,
+    "weightFile": "model_state.pt",
+    "strategyKey": "headTail",
+    "socialMode": "keep",
+    "maxLength": 512,
+    "precision": "float32",
+    "mixedPrecisionEnabled": false,
+    "temperatureApplied": 1.0,
+    "evidenceSource": "cache:gold_prepared_test.jsonl [col='headTailEvidence']",
+    "inferenceTimeSec": 57.267
+  }
+}

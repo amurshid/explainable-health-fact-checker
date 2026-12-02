@@ -1,0 +1,4 @@
+socialMode,expName,bestEpoch,valMacroF1,valMcc,valMacroPrAuc,valWeightedF1,valUnweightedLogLoss,valEce,valCriticalErrorRatePct,valF1_false,valF1_mixture,valF1_true,valF1_unproven
+keep,ablationA_headTail,4,0.601513,0.594507,0.662375,0.751972,0.75216,0.135662,3.91,0.734694,0.386667,0.884692,0.4
+remove,ablationB_headTail_remove,5,0.587018,0.53876,0.59342,0.719511,1.024757,0.166444,4.73,0.695502,0.350769,0.852823,0.44898
+replace,ablationB_headTail_replace,4,0.573263,0.536762,0.588106,0.717311,0.899133,0.140259,5.66,0.689304,0.359621,0.852823,0.391304

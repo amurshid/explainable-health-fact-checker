@@ -1,0 +1,361 @@
+{
+  "stage": "step_5_3_test_gold_plots",
+  "plotsDir": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/test_gold/plots",
+  "optimalTemperature": 1.0871716771392013,
+  "plotFiles": {
+    "confusionMatrixPct": {
+      "fileName": "confusion_matrix_pct.png",
+      "sizeKb": 233.52,
+      "exists": true
+    },
+    "perClassPrf1": {
+      "fileName": "per_class_prf1.png",
+      "sizeKb": 149.23,
+      "exists": true
+    },
+    "prCurvesPerClass": {
+      "fileName": "pr_curves_per_class.png",
+      "sizeKb": 269.93,
+      "exists": true
+    },
+    "reliabilityDiagram": {
+      "fileName": "reliability_diagram.png",
+      "sizeKb": 353.91,
+      "exists": true
+    }
+  },
+  "reliabilityBinsRaw": [
+    {
+      "binIndex": 1,
+      "rangeStart": 0.0,
+      "rangeEnd": 0.0667,
+      "center": 0.0333,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.0333,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 2,
+      "rangeStart": 0.0667,
+      "rangeEnd": 0.1333,
+      "center": 0.1,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.1,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 3,
+      "rangeStart": 0.1333,
+      "rangeEnd": 0.2,
+      "center": 0.1667,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.1667,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 4,
+      "rangeStart": 0.2,
+      "rangeEnd": 0.2667,
+      "center": 0.2333,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.2333,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 5,
+      "rangeStart": 0.2667,
+      "rangeEnd": 0.3333,
+      "center": 0.3,
+      "count": 5,
+      "fraction": 0.0041,
+      "avgConfidence": 0.3133,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.3133
+    },
+    {
+      "binIndex": 6,
+      "rangeStart": 0.3333,
+      "rangeEnd": 0.4,
+      "center": 0.3667,
+      "count": 20,
+      "fraction": 0.0163,
+      "avgConfidence": 0.3685,
+      "empiricalPrecision": 0.35,
+      "absGap": 0.0185
+    },
+    {
+      "binIndex": 7,
+      "rangeStart": 0.4,
+      "rangeEnd": 0.4667,
+      "center": 0.4333,
+      "count": 27,
+      "fraction": 0.022,
+      "avgConfidence": 0.4388,
+      "empiricalPrecision": 0.4815,
+      "absGap": 0.0427
+    },
+    {
+      "binIndex": 8,
+      "rangeStart": 0.4667,
+      "rangeEnd": 0.5333,
+      "center": 0.5,
+      "count": 43,
+      "fraction": 0.0351,
+      "avgConfidence": 0.5048,
+      "empiricalPrecision": 0.4651,
+      "absGap": 0.0397
+    },
+    {
+      "binIndex": 9,
+      "rangeStart": 0.5333,
+      "rangeEnd": 0.6,
+      "center": 0.5667,
+      "count": 51,
+      "fraction": 0.0416,
+      "avgConfidence": 0.5689,
+      "empiricalPrecision": 0.451,
+      "absGap": 0.1179
+    },
+    {
+      "binIndex": 10,
+      "rangeStart": 0.6,
+      "rangeEnd": 0.6667,
+      "center": 0.6333,
+      "count": 43,
+      "fraction": 0.0351,
+      "avgConfidence": 0.6343,
+      "empiricalPrecision": 0.4186,
+      "absGap": 0.2157
+    },
+    {
+      "binIndex": 11,
+      "rangeStart": 0.6667,
+      "rangeEnd": 0.7333,
+      "center": 0.7,
+      "count": 65,
+      "fraction": 0.0531,
+      "avgConfidence": 0.7027,
+      "empiricalPrecision": 0.6462,
+      "absGap": 0.0565
+    },
+    {
+      "binIndex": 12,
+      "rangeStart": 0.7333,
+      "rangeEnd": 0.8,
+      "center": 0.7667,
+      "count": 61,
+      "fraction": 0.0498,
+      "avgConfidence": 0.7686,
+      "empiricalPrecision": 0.6066,
+      "absGap": 0.1621
+    },
+    {
+      "binIndex": 13,
+      "rangeStart": 0.8,
+      "rangeEnd": 0.8667,
+      "center": 0.8333,
+      "count": 89,
+      "fraction": 0.0727,
+      "avgConfidence": 0.8352,
+      "empiricalPrecision": 0.6067,
+      "absGap": 0.2285
+    },
+    {
+      "binIndex": 14,
+      "rangeStart": 0.8667,
+      "rangeEnd": 0.9333,
+      "center": 0.9,
+      "count": 151,
+      "fraction": 0.1233,
+      "avgConfidence": 0.9079,
+      "empiricalPrecision": 0.7616,
+      "absGap": 0.1463
+    },
+    {
+      "binIndex": 15,
+      "rangeStart": 0.9333,
+      "rangeEnd": 1.0,
+      "center": 0.9667,
+      "count": 670,
+      "fraction": 0.5469,
+      "avgConfidence": 0.9526,
+      "empiricalPrecision": 0.9791,
+      "absGap": 0.0265
+    }
+  ],
+  "reliabilityBinsCalibrated": [
+    {
+      "binIndex": 1,
+      "rangeStart": 0.0,
+      "rangeEnd": 0.0667,
+      "center": 0.0333,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.0333,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 2,
+      "rangeStart": 0.0667,
+      "rangeEnd": 0.1333,
+      "center": 0.1,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.1,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 3,
+      "rangeStart": 0.1333,
+      "rangeEnd": 0.2,
+      "center": 0.1667,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.1667,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 4,
+      "rangeStart": 0.2,
+      "rangeEnd": 0.2667,
+      "center": 0.2333,
+      "count": 0,
+      "fraction": 0.0,
+      "avgConfidence": 0.2333,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.0
+    },
+    {
+      "binIndex": 5,
+      "rangeStart": 0.2667,
+      "rangeEnd": 0.3333,
+      "center": 0.3,
+      "count": 6,
+      "fraction": 0.0049,
+      "avgConfidence": 0.3122,
+      "empiricalPrecision": 0.0,
+      "absGap": 0.3122
+    },
+    {
+      "binIndex": 6,
+      "rangeStart": 0.3333,
+      "rangeEnd": 0.4,
+      "center": 0.3667,
+      "count": 23,
+      "fraction": 0.0188,
+      "avgConfidence": 0.367,
+      "empiricalPrecision": 0.3913,
+      "absGap": 0.0243
+    },
+    {
+      "binIndex": 7,
+      "rangeStart": 0.4,
+      "rangeEnd": 0.4667,
+      "center": 0.4333,
+      "count": 31,
+      "fraction": 0.0253,
+      "avgConfidence": 0.4376,
+      "empiricalPrecision": 0.4194,
+      "absGap": 0.0182
+    },
+    {
+      "binIndex": 8,
+      "rangeStart": 0.4667,
+      "rangeEnd": 0.5333,
+      "center": 0.5,
+      "count": 44,
+      "fraction": 0.0359,
+      "avgConfidence": 0.5013,
+      "empiricalPrecision": 0.5455,
+      "absGap": 0.0441
+    },
+    {
+      "binIndex": 9,
+      "rangeStart": 0.5333,
+      "rangeEnd": 0.6,
+      "center": 0.5667,
+      "count": 56,
+      "fraction": 0.0457,
+      "avgConfidence": 0.5626,
+      "empiricalPrecision": 0.4286,
+      "absGap": 0.134
+    },
+    {
+      "binIndex": 10,
+      "rangeStart": 0.6,
+      "rangeEnd": 0.6667,
+      "center": 0.6333,
+      "count": 52,
+      "fraction": 0.0424,
+      "avgConfidence": 0.6358,
+      "empiricalPrecision": 0.4808,
+      "absGap": 0.155
+    },
+    {
+      "binIndex": 11,
+      "rangeStart": 0.6667,
+      "rangeEnd": 0.7333,
+      "center": 0.7,
+      "count": 66,
+      "fraction": 0.0539,
+      "avgConfidence": 0.699,
+      "empiricalPrecision": 0.6667,
+      "absGap": 0.0323
+    },
+    {
+      "binIndex": 12,
+      "rangeStart": 0.7333,
+      "rangeEnd": 0.8,
+      "center": 0.7667,
+      "count": 74,
+      "fraction": 0.0604,
+      "avgConfidence": 0.7687,
+      "empiricalPrecision": 0.5541,
+      "absGap": 0.2147
+    },
+    {
+      "binIndex": 13,
+      "rangeStart": 0.8,
+      "rangeEnd": 0.8667,
+      "center": 0.8333,
+      "count": 84,
+      "fraction": 0.0686,
+      "avgConfidence": 0.8326,
+      "empiricalPrecision": 0.6786,
+      "absGap": 0.154
+    },
+    {
+      "binIndex": 14,
+      "rangeStart": 0.8667,
+      "rangeEnd": 0.9333,
+      "center": 0.9,
+      "count": 407,
+      "fraction": 0.3322,
+      "avgConfidence": 0.9166,
+      "empiricalPrecision": 0.9091,
+      "absGap": 0.0075
+    },
+    {
+      "binIndex": 15,
+      "rangeStart": 0.9333,
+      "rangeEnd": 1.0,
+      "center": 0.9667,
+      "count": 382,
+      "fraction": 0.3118,
+      "avgConfidence": 0.9448,
+      "empiricalPrecision": 0.9895,
+      "absGap": 0.0447
+    }
+  ]
+}

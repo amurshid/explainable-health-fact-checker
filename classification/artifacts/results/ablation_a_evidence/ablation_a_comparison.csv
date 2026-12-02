@@ -1,0 +1,5 @@
+expName,strategyKey,bestEpoch,valMacroF1,valMcc,valMacroPrAuc,valMacroPrecision,valMacroRecall,valWeightedF1,valUnweightedLogLoss,valEce,valCriticalErrorRatePct,valF1_false,valF1_mixture,valF1_true,valF1_unproven,loadedFromCache
+ablationA_headTail,headTail,4,0.601513,0.594507,0.662375,0.608873,0.595933,0.751972,0.75216,0.135662,3.91,0.734694,0.386667,0.884692,0.4,True
+ablationA_lexicalK3,lexicalK3,5,0.557472,0.524652,0.591247,0.558253,0.561047,0.711088,0.975739,0.174815,4.63,0.669002,0.336336,0.860914,0.363636,True
+ablationA_hybridRrfK3,hybridRrfK3,3,0.5569,0.512682,0.578304,0.554129,0.591812,0.701653,0.794318,0.114881,3.6,0.659176,0.374026,0.838235,0.356164,False
+ablationA_semanticK3,semanticK3,5,0.545385,0.517327,0.577877,0.548602,0.549185,0.705995,0.948722,0.166063,4.53,0.656881,0.345238,0.857994,0.321429,False

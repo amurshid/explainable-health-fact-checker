@@ -1,0 +1,289 @@
+{
+  "stage": "step_5_4_error_analysis",
+  "errorAnalysisDir": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/test_gold/error_analysis",
+  "textSource": "shared.pubhealth.load_split('test') [main_text fallback]",
+  "optimalTemperature": 1.0871716771392013,
+  "highConfThreshold": 0.8,
+  "totalSamples": 1225,
+  "totalErrors": 240,
+  "errorRatePct": 19.59,
+  "criticalErrorsTable": [
+    {
+      "inversionType": "false -> true",
+      "count": 11,
+      "pctOfTrueClass": 2.88,
+      "pctOfTestSet": 0.9,
+      "pctOfAllErrors": 4.58,
+      "meanCalConf": 0.5696
+    },
+    {
+      "inversionType": "true -> false",
+      "count": 18,
+      "pctOfTrueClass": 2.83,
+      "pctOfTestSet": 1.47,
+      "pctOfAllErrors": 7.5,
+      "meanCalConf": 0.7068
+    },
+    {
+      "inversionType": "TOTAL (true <-> false)",
+      "count": 29,
+      "pctOfTrueClass": 2.85,
+      "pctOfTestSet": 2.37,
+      "pctOfAllErrors": 12.08,
+      "meanCalConf": 0.6548
+    }
+  ],
+  "confusionPairsRanking": [
+    {
+      "trueLabel": "true",
+      "predLabel": "mixture",
+      "count": 56,
+      "pctOfTrueClass": 8.81,
+      "pctOfAllErrors": 23.33,
+      "meanCalConf": 0.6727
+    },
+    {
+      "trueLabel": "false",
+      "predLabel": "mixture",
+      "count": 49,
+      "pctOfTrueClass": 12.83,
+      "pctOfAllErrors": 20.42,
+      "meanCalConf": 0.6621
+    },
+    {
+      "trueLabel": "mixture",
+      "predLabel": "false",
+      "count": 45,
+      "pctOfTrueClass": 27.11,
+      "pctOfAllErrors": 18.75,
+      "meanCalConf": 0.6793
+    },
+    {
+      "trueLabel": "unproven",
+      "predLabel": "false",
+      "count": 19,
+      "pctOfTrueClass": 46.34,
+      "pctOfAllErrors": 7.92,
+      "meanCalConf": 0.74
+    },
+    {
+      "trueLabel": "true",
+      "predLabel": "false",
+      "count": 18,
+      "pctOfTrueClass": 2.83,
+      "pctOfAllErrors": 7.5,
+      "meanCalConf": 0.7068
+    },
+    {
+      "trueLabel": "mixture",
+      "predLabel": "true",
+      "count": 17,
+      "pctOfTrueClass": 10.24,
+      "pctOfAllErrors": 7.08,
+      "meanCalConf": 0.7008
+    },
+    {
+      "trueLabel": "false",
+      "predLabel": "true",
+      "count": 11,
+      "pctOfTrueClass": 2.88,
+      "pctOfAllErrors": 4.58,
+      "meanCalConf": 0.5696
+    },
+    {
+      "trueLabel": "mixture",
+      "predLabel": "unproven",
+      "count": 10,
+      "pctOfTrueClass": 6.02,
+      "pctOfAllErrors": 4.17,
+      "meanCalConf": 0.6151
+    },
+    {
+      "trueLabel": "false",
+      "predLabel": "unproven",
+      "count": 7,
+      "pctOfTrueClass": 1.83,
+      "pctOfAllErrors": 2.92,
+      "meanCalConf": 0.7046
+    },
+    {
+      "trueLabel": "true",
+      "predLabel": "unproven",
+      "count": 4,
+      "pctOfTrueClass": 0.63,
+      "pctOfAllErrors": 1.67,
+      "meanCalConf": 0.4627
+    },
+    {
+      "trueLabel": "unproven",
+      "predLabel": "mixture",
+      "count": 3,
+      "pctOfTrueClass": 7.32,
+      "pctOfAllErrors": 1.25,
+      "meanCalConf": 0.4694
+    },
+    {
+      "trueLabel": "unproven",
+      "predLabel": "true",
+      "count": 1,
+      "pctOfTrueClass": 2.44,
+      "pctOfAllErrors": 0.42,
+      "meanCalConf": 0.3545
+    }
+  ],
+  "confidenceDiagnostics": [
+    {
+      "group": "Correct Predictions",
+      "count": 985,
+      "meanConf": 0.8701,
+      "medianConf": 0.9288,
+      "p25Conf": 0.8727,
+      "p75Conf": 0.9388,
+      "p90Conf": 0.9509,
+      "highConfCount": 805,
+      "highConfPct": 81.73
+    },
+    {
+      "group": "All Errors",
+      "count": 240,
+      "meanConf": 0.6681,
+      "medianConf": 0.6788,
+      "p25Conf": 0.5347,
+      "p75Conf": 0.8239,
+      "p90Conf": 0.8962,
+      "highConfCount": 68,
+      "highConfPct": 28.33
+    },
+    {
+      "group": "Critical Errors (true<->false)",
+      "count": 29,
+      "meanConf": 0.6548,
+      "medianConf": 0.6467,
+      "p25Conf": 0.4965,
+      "p75Conf": 0.7763,
+      "p90Conf": 0.9203,
+      "highConfCount": 7,
+      "highConfPct": 24.14
+    }
+  ],
+  "unprovenAudit": {
+    "support": 41,
+    "truePositives": 18,
+    "falseNegatives": 23,
+    "falsePositives": 21,
+    "falseNegativesBreakdown": [
+      {
+        "predictedAs": "false",
+        "count": 19,
+        "pctOfUnprovenSupport": 46.34,
+        "meanCalConf": 0.74
+      },
+      {
+        "predictedAs": "mixture",
+        "count": 3,
+        "pctOfUnprovenSupport": 7.32,
+        "meanCalConf": 0.4694
+      },
+      {
+        "predictedAs": "true",
+        "count": 1,
+        "pctOfUnprovenSupport": 2.44,
+        "meanCalConf": 0.3545
+      }
+    ],
+    "falsePositivesBreakdown": [
+      {
+        "trueClass": "false",
+        "count": 7,
+        "pctOfUnprovenFP": 33.33,
+        "meanCalConf": 0.7046
+      },
+      {
+        "trueClass": "mixture",
+        "count": 10,
+        "pctOfUnprovenFP": 47.62,
+        "meanCalConf": 0.6151
+      },
+      {
+        "trueClass": "true",
+        "count": 4,
+        "pctOfUnprovenFP": 19.05,
+        "meanCalConf": 0.4627
+      }
+    ]
+  },
+  "lengthDiagnostics": [
+    {
+      "subset": "All Correct",
+      "count": 985,
+      "meanClaimWords": 12.74,
+      "medianClaimWords": 10.0,
+      "meanEvidenceWords": 661.94,
+      "medianEvidenceWords": 570.0
+    },
+    {
+      "subset": "All Errors",
+      "count": 240,
+      "meanClaimWords": 15.66,
+      "medianClaimWords": 14.0,
+      "meanEvidenceWords": 899.05,
+      "medianEvidenceWords": 749.0
+    },
+    {
+      "subset": "Critical Errors",
+      "count": 29,
+      "meanClaimWords": 21.93,
+      "medianClaimWords": 21.0,
+      "meanEvidenceWords": 805.07,
+      "medianEvidenceWords": 846.0
+    },
+    {
+      "subset": "unproven Correct",
+      "count": 18,
+      "meanClaimWords": 18.5,
+      "medianClaimWords": 17.5,
+      "meanEvidenceWords": 897.94,
+      "medianEvidenceWords": 681.5
+    },
+    {
+      "subset": "unproven FN",
+      "count": 23,
+      "meanClaimWords": 16.61,
+      "medianClaimWords": 15.0,
+      "meanEvidenceWords": 970.39,
+      "medianEvidenceWords": 746.0
+    }
+  ],
+  "savedArtifacts": [
+    {
+      "artifactId": "summaryJson",
+      "fileName": "error_analysis_summary.json",
+      "rows": 1,
+      "sizeKb": 6.4
+    },
+    {
+      "artifactId": "errorsFullCsv",
+      "fileName": "error_cases_full.csv",
+      "rows": 240,
+      "sizeKb": 1345.47
+    },
+    {
+      "artifactId": "criticalErrorsCsv",
+      "fileName": "critical_errors_true_false.csv",
+      "rows": 29,
+      "sizeKb": 148.04
+    },
+    {
+      "artifactId": "highConfErrorsCsv",
+      "fileName": "high_confidence_errors.csv",
+      "rows": 68,
+      "sizeKb": 414.99
+    },
+    {
+      "artifactId": "unprovenErrorsCsv",
+      "fileName": "unproven_errors.csv",
+      "rows": 44,
+      "sizeKb": 293.53
+    }
+  ]
+}

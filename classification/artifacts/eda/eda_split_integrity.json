@@ -1,0 +1,84 @@
+{
+  "classifierInputColumns": [
+    "claim",
+    "main_text"
+  ],
+  "excludedTargetLeakageColumns": [
+    "explanation"
+  ],
+  "perSplitStats": {
+    "train": {
+      "rowCount": 8745,
+      "expectedCount": 8745,
+      "matchesExpected": true,
+      "nullCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "blankCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "invalidLabelCount": 0,
+      "duplicateClaimIdCount": 0,
+      "duplicateClaimTextCount": 0
+    },
+    "val": {
+      "rowCount": 972,
+      "expectedCount": 972,
+      "matchesExpected": true,
+      "nullCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "blankCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "invalidLabelCount": 0,
+      "duplicateClaimIdCount": 0,
+      "duplicateClaimTextCount": 0
+    },
+    "test": {
+      "rowCount": 1225,
+      "expectedCount": 1225,
+      "matchesExpected": true,
+      "nullCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "blankCounts": {
+        "claim": 0,
+        "main_text": 0,
+        "label": 0
+      },
+      "invalidLabelCount": 0,
+      "duplicateClaimIdCount": 0,
+      "duplicateClaimTextCount": 0
+    }
+  },
+  "crossSplitOverlap": {
+    "train_vs_val": {
+      "sharedClaimIdCount": 0,
+      "sharedClaimTextCount": 0
+    },
+    "train_vs_test": {
+      "sharedClaimIdCount": 0,
+      "sharedClaimTextCount": 0
+    },
+    "val_vs_test": {
+      "sharedClaimIdCount": 0,
+      "sharedClaimTextCount": 0
+    }
+  },
+  "imbalanceRatios": {
+    "train": 18.56,
+    "val": 18.67,
+    "test": 15.51
+  }
+}

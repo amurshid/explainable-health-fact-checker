@@ -1,0 +1,125 @@
+{
+  "step": "2.3_and_2.4_token_diagnostics_and_prepared_cache",
+  "preparedCacheDir": "/content/drive/MyDrive/eds6352-final/classification/artifacts/cache",
+  "edaDir": "/content/drive/MyDrive/eds6352-final/classification/artifacts/eda",
+  "experimentConfigPath": "/content/drive/MyDrive/eds6352-final/classification/config/experiment_config.json",
+  "pairSpecialTokensOverhead": 3,
+  "decisionSplits": [
+    "train",
+    "val"
+  ],
+  "recommendedMaxLength": 384,
+  "maxK3P99TrainVal": 342.8,
+  "maxK5Over512PctTrainVal": 0.93,
+  "recommendTestK5": true,
+  "preparedCacheFiles": {
+    "train": "gold_prepared_train.jsonl",
+    "val": "gold_prepared_val.jsonl",
+    "test": "gold_prepared_test.jsonl"
+  },
+  "preparedSplitCounts": {
+    "train": 8745,
+    "val": 972,
+    "test": 1225
+  },
+  "trainValCombinedStats": [
+    {
+      "split": "train+val",
+      "strategy": "headTail",
+      "records": 9717,
+      "mean": 460.32,
+      "p50": 512.0,
+      "p90": 512.0,
+      "p95": 512.0,
+      "p99": 512.0,
+      "max": 514,
+      "pctOver256": 91.43,
+      "pctOver384": 83.51,
+      "pctOver512": 0.01
+    },
+    {
+      "split": "train+val",
+      "strategy": "lexicalK3",
+      "records": 9717,
+      "mean": 127.79,
+      "p50": 116.0,
+      "p90": 190.0,
+      "p95": 227.0,
+      "p99": 325.0,
+      "max": 568,
+      "pctOver256": 3.03,
+      "pctOver384": 0.43,
+      "pctOver512": 0.06
+    },
+    {
+      "split": "train+val",
+      "strategy": "semanticK3",
+      "records": 9717,
+      "mean": 136.12,
+      "p50": 123.0,
+      "p90": 207.0,
+      "p95": 246.2,
+      "p99": 337.0,
+      "max": 791,
+      "pctOver256": 4.2,
+      "pctOver384": 0.54,
+      "pctOver512": 0.11
+    },
+    {
+      "split": "train+val",
+      "strategy": "hybridRrfK3",
+      "records": 9717,
+      "mean": 134.09,
+      "p50": 122.0,
+      "p90": 202.0,
+      "p95": 241.0,
+      "p99": 342.8,
+      "max": 725,
+      "pctOver256": 3.67,
+      "pctOver384": 0.52,
+      "pctOver512": 0.11
+    },
+    {
+      "split": "train+val",
+      "strategy": "lexicalK5",
+      "records": 9717,
+      "mean": 194.33,
+      "p50": 179.0,
+      "p90": 281.0,
+      "p95": 331.0,
+      "p99": 479.0,
+      "max": 1049,
+      "pctOver256": 13.82,
+      "pctOver384": 2.53,
+      "pctOver512": 0.74
+    },
+    {
+      "split": "train+val",
+      "strategy": "semanticK5",
+      "records": 9717,
+      "mean": 205.49,
+      "p50": 188.0,
+      "p90": 303.0,
+      "p95": 356.2,
+      "p99": 503.0,
+      "max": 867,
+      "pctOver256": 17.95,
+      "pctOver384": 3.7,
+      "pctOver512": 0.93
+    },
+    {
+      "split": "train+val",
+      "strategy": "hybridRrfK5",
+      "records": 9717,
+      "mean": 203.24,
+      "p50": 187.0,
+      "p90": 298.0,
+      "p95": 352.0,
+      "p99": 490.7,
+      "max": 939,
+      "pctOver256": 16.75,
+      "pctOver384": 3.35,
+      "pctOver512": 0.82
+    }
+  ]
+}

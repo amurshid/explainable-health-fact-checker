@@ -1,0 +1,167 @@
+{
+  "expName": "ablationC_headTail_keep_weightInverse",
+  "split": "val",
+  "metadata": {
+    "bestEpoch": 3,
+    "trainConfig": {
+      "strategyKey": "headTail",
+      "socialMode": "keep",
+      "maxLength": 384,
+      "weightScheme": "inverse",
+      "labelSmoothing": 0.0,
+      "lrBackbone": 2e-05,
+      "lrMlpHead": 0.0001,
+      "weightDecay": 0.01,
+      "warmupRatio": 0.1,
+      "maxGradNorm": 1.0,
+      "physicalBatchSize": 8,
+      "gradAccumSteps": 2,
+      "maxEpochs": 5,
+      "earlyStoppingPatience": 2,
+      "mlpHiddenDim": 512,
+      "dropoutProb": 0.2,
+      "seed": 42
+    }
+  },
+  "metrics": {
+    "macroF1": 0.608148,
+    "macroPrecision": 0.607672,
+    "macroRecall": 0.685676,
+    "microF1": 0.70679,
+    "microPrecision": 0.70679,
+    "microRecall": 0.70679,
+    "weightedF1": 0.737514,
+    "mcc": 0.577983,
+    "macroPrAuc": 0.664799,
+    "unweightedLogLoss": 0.671326,
+    "ece": 0.101642,
+    "criticalErrorCount": 15,
+    "criticalErrorRatePct": 1.54,
+    "totalSamples": 972,
+    "perClass": {
+      "false": {
+        "precision": 0.819444,
+        "recall": 0.59396,
+        "f1": 0.688716,
+        "prAuc": 0.822966,
+        "support": 298
+      },
+      "mixture": {
+        "precision": 0.330986,
+        "recall": 0.657343,
+        "f1": 0.440281,
+        "prAuc": 0.390289,
+        "support": 143
+      },
+      "true": {
+        "precision": 0.963592,
+        "recall": 0.787698,
+        "f1": 0.866812,
+        "prAuc": 0.967751,
+        "support": 504
+      },
+      "unproven": {
+        "precision": 0.316667,
+        "recall": 0.703704,
+        "f1": 0.436782,
+        "prAuc": 0.478192,
+        "support": 27
+      }
+    },
+    "confusionMatrix": {
+      "labelsOrder": [
+        "false",
+        "mixture",
+        "true",
+        "unproven"
+      ],
+      "rowNormalizedPct": [
+        [
+          59.4,
+          33.9,
+          1.0,
+          5.7
+        ],
+        [
+          16.8,
+          65.7,
+          7.7,
+          9.8
+        ],
+        [
+          2.4,
+          16.9,
+          78.8,
+          2.0
+        ],
+        [
+          11.1,
+          14.8,
+          3.7,
+          70.4
+        ]
+      ],
+      "formattedPctTable": [
+        {
+          "trueLabel": "false",
+          "pred_false": "59.4%",
+          "pred_mixture": "33.9%",
+          "pred_true": "1.0%",
+          "pred_unproven": "5.7%"
+        },
+        {
+          "trueLabel": "mixture",
+          "pred_false": "16.8%",
+          "pred_mixture": "65.7%",
+          "pred_true": "7.7%",
+          "pred_unproven": "9.8%"
+        },
+        {
+          "trueLabel": "true",
+          "pred_false": "2.4%",
+          "pred_mixture": "16.9%",
+          "pred_true": "78.8%",
+          "pred_unproven": "2.0%"
+        },
+        {
+          "trueLabel": "unproven",
+          "pred_false": "11.1%",
+          "pred_mixture": "14.8%",
+          "pred_true": "3.7%",
+          "pred_unproven": "70.4%"
+        }
+      ],
+      "internalAuditCounts": [
+        [
+          177,
+          101,
+          3,
+          17
+        ],
+        [
+          24,
+          94,
+          11,
+          14
+        ],
+        [
+          12,
+          85,
+          397,
+          10
+        ],
+        [
+          3,
+          4,
+          1,
+          19
+        ]
+      ]
+    }
+  },
+  "artifacts": {
+    "logitsPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_weightInverse/logits.npy",
+    "predictionsPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_weightInverse/predictions.csv",
+    "confusionMatrixPlotPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_weightInverse/plots/confusion_matrix_val_pct.png"
+  }
+}

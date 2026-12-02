@@ -1,0 +1,5 @@
+label,trainCount,claimTokensMean,claimTokensP50,mainSentMean,mainSentP50,mainSentP95,pairedTokensMean,pairedTokensP50,pairedTokensP95,overLimitPct,underTopKPct
+false,2689,20.87,19.0,37.31,33.0,73.0,1081.59,955.0,2240.0,83.23,0.04
+mixture,1284,19.46,17.0,38.87,34.0,77.85,1144.65,945.5,2536.9,87.15,0.0
+true,4528,14.47,12.0,25.65,22.0,59.0,715.83,609.0,1606.3,60.14,0.07
+unproven,244,23.86,22.0,39.04,31.0,94.7,1335.36,1107.5,2762.0,85.66,0.0

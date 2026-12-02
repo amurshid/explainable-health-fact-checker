@@ -1,0 +1,15 @@
+ablationStage,stageDescription,candidateId,expName,variedFactor,bestEpoch,valMacroF1,valMcc,valMacroPrAuc,valWeightedF1,valUnweightedLogLoss,valEce,valCriticalErrorRatePct,valF1_false,valF1_mixture,valF1_true,valF1_unproven
+Ablation A,Evidence Selection,headTail,ablationA_headTail,headTail,4,0.601513,0.594507,0.662375,0.751972,0.75216,0.135662,3.91,0.734694,0.386667,0.884692,0.4
+Ablation A,Evidence Selection,lexicalK3,ablationA_lexicalK3,lexicalK3,5,0.557472,0.524652,0.591247,0.711088,0.975739,0.174815,4.63,0.669002,0.336336,0.860914,0.363636
+Ablation A,Evidence Selection,hybridRrfK3,ablationA_hybridRrfK3,hybridRrfK3,3,0.5569,0.512682,0.578304,0.701653,0.794318,0.114881,3.6,0.659176,0.374026,0.838235,0.356164
+Ablation A,Evidence Selection,semanticK3,ablationA_semanticK3,semanticK3,5,0.545385,0.517327,0.577877,0.705995,0.948722,0.166063,4.53,0.656881,0.345238,0.857994,0.321429
+Ablation B,Social Preprocessing,keep,ablationA_headTail,keep,4,0.601513,0.594507,0.662375,0.751972,0.75216,0.135662,3.91,0.734694,0.386667,0.884692,0.4
+Ablation B,Social Preprocessing,remove,ablationB_headTail_remove,remove,5,0.587018,0.53876,0.59342,0.719511,1.024757,0.166444,4.73,0.695502,0.350769,0.852823,0.44898
+Ablation B,Social Preprocessing,replace,ablationB_headTail_replace,replace,4,0.573263,0.536762,0.588106,0.717311,0.899133,0.140259,5.66,0.689304,0.359621,0.852823,0.391304
+Ablation C,Hyperparameter Tuning,max_len_512_reg_drop03_ls005,ablationC_headTail_keep_maxLen512_regDrop03Ls005,"maxLength=512, dropoutProb=0.3, labelSmoothing=0.05",3,0.70147,0.701107,0.744939,0.816889,0.527215,0.056175,1.75,0.839546,0.507837,0.905307,0.553191
+Ablation C,Hyperparameter Tuning,max_len_512,ablationC_headTail_keep_maxLen512,maxLength=512,3,0.676987,0.695962,0.750317,0.811465,0.52311,0.09192,2.57,0.832237,0.481481,0.910359,0.483871
+Ablation C,Hyperparameter Tuning,lr_backbone_3e5,ablationC_headTail_keep_lr3e5,lrBackbone=3e-5,3,0.616314,0.605205,0.639837,0.759963,0.655404,0.0895,3.4,0.724739,0.453488,0.887029,0.4
+Ablation C,Hyperparameter Tuning,reg_drop03_ls005,ablationC_headTail_keep_regDrop03Ls005,"dropoutProb=0.3, labelSmoothing=0.05",3,0.615382,0.603247,0.654684,0.759341,0.674179,0.068745,2.47,0.743455,0.421053,0.883227,0.413793
+Ablation C,Hyperparameter Tuning,weight_inverse,ablationC_headTail_keep_weightInverse,weightScheme=inverse,3,0.608148,0.577983,0.664799,0.737514,0.671326,0.101642,1.54,0.688716,0.440281,0.866812,0.436782
+Ablation C,Hyperparameter Tuning,lr_backbone_1e5,ablationC_headTail_keep_lr1e5,lrBackbone=1e-5,4,0.605596,0.58428,0.65046,0.746318,0.64622,0.108332,4.12,0.727586,0.375,0.879121,0.440678
+Ablation C,Hyperparameter Tuning,base_sqrt_lr2e5_drop02_len384,ablationA_headTail,"Baseline (sqrt, lr=2e-5, drop=0.2, ls=0.0, len=384)",4,0.601513,0.594507,0.662375,0.751972,0.75216,0.135662,3.91,0.734694,0.386667,0.884692,0.4

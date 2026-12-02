@@ -1,0 +1,53 @@
+{
+  "status": "PASSED",
+  "accuracyExcluded": true,
+  "eceBins": 15,
+  "verifiedPlotGenerators": [
+    "01_learning_rate_schedule.png",
+    "02_loss_curves.png",
+    "03_macro_f1_curve.png",
+    "04_val_per_class_f1.png",
+    "05_val_mcc_and_prauc.png",
+    "06_gradient_norm_stability.png"
+  ],
+  "syntheticCheckMetrics": {
+    "macroF1": 0.590805,
+    "microF1": 0.708333,
+    "weightedF1": 0.742735,
+    "mcc": 0.585556,
+    "macroPrAuc": 0.738227,
+    "unweightedLogLoss": 0.83795,
+    "ece": 0.163946,
+    "criticalErrorRatePct": 9.17
+  },
+  "syntheticFormattedConfusionMatrixPct": [
+    {
+      "trueLabel": "false",
+      "pred_false": "62.2%",
+      "pred_mixture": "5.4%",
+      "pred_true": "5.4%",
+      "pred_unproven": "27.0%"
+    },
+    {
+      "trueLabel": "mixture",
+      "pred_false": "0.0%",
+      "pred_mixture": "90.0%",
+      "pred_true": "10.0%",
+      "pred_unproven": "0.0%"
+    },
+    {
+      "trueLabel": "true",
+      "pred_false": "14.8%",
+      "pred_mixture": "8.2%",
+      "pred_true": "70.5%",
+      "pred_unproven": "6.6%"
+    },
+    {
+      "trueLabel": "unproven",
+      "pred_false": "0.0%",
+      "pred_mixture": "50.0%",
+      "pred_true": "0.0%",
+      "pred_unproven": "50.0%"
+    }
+  ]
+}

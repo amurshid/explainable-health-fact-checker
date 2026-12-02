@@ -1,0 +1,13 @@
+splitName,label,count,percentage
+train,false,2689,30.75
+train,mixture,1284,14.68
+train,true,4528,51.78
+train,unproven,244,2.79
+val,false,298,30.66
+val,mixture,143,14.71
+val,true,504,51.85
+val,unproven,27,2.78
+test,false,382,31.18
+test,mixture,166,13.55
+test,true,636,51.92
+test,unproven,41,3.35

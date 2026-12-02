@@ -1,0 +1,231 @@
+{
+  "backboneName": "microsoft/deberta-v3-base",
+  "sentenceTokenizerUsed": "nltk.punkt_tab",
+  "maxTokenLimit": 512,
+  "defaultTopK": 3,
+  "specialTokensAdded": 3,
+  "splitStats": {
+    "train": {
+      "numSamples": 8745,
+      "metrics": {
+        "claimWords": {
+          "min": 3,
+          "mean": 13.53,
+          "p50": 11.0,
+          "p75": 17.0,
+          "p90": 24.0,
+          "p95": 28.0,
+          "p99": 40.0,
+          "max": 85
+        },
+        "mainTextWords": {
+          "min": 62,
+          "mean": 718.73,
+          "p50": 613.0,
+          "p75": 923.0,
+          "p90": 1305.0,
+          "p95": 1632.8,
+          "p99": 2569.36,
+          "max": 7067
+        },
+        "mainTextSentences": {
+          "min": 1,
+          "mean": 31.55,
+          "p50": 28.0,
+          "p75": 41.0,
+          "p90": 57.0,
+          "p95": 68.0,
+          "p99": 105.0,
+          "max": 433
+        },
+        "claimTokens": {
+          "min": 3,
+          "mean": 17.43,
+          "p50": 14.0,
+          "p75": 22.0,
+          "p90": 31.0,
+          "p95": 37.0,
+          "p99": 50.0,
+          "max": 96
+        },
+        "mainTextTokens": {
+          "min": 69,
+          "mean": 888.11,
+          "p50": 749.0,
+          "p75": 1145.0,
+          "p90": 1638.6,
+          "p95": 2046.8,
+          "p99": 3195.24,
+          "max": 8544
+        },
+        "pairedTokens": {
+          "min": 81,
+          "mean": 908.54,
+          "p50": 766.0,
+          "p75": 1172.0,
+          "p90": 1668.0,
+          "p95": 2073.0,
+          "p99": 3217.92,
+          "max": 8564
+        }
+      },
+      "truncation": {
+        "overLimitCount": 6289,
+        "overLimitPct": 71.92,
+        "meanExcessWhenTruncated": 622.85,
+        "meanExcessAll": 447.93,
+        "underTopKCount": 4,
+        "underTopKPct": 0.05,
+        "zeroSentenceCount": 0
+      }
+    },
+    "val": {
+      "numSamples": 972,
+      "metrics": {
+        "claimWords": {
+          "min": 4,
+          "mean": 13.7,
+          "p50": 11.0,
+          "p75": 16.0,
+          "p90": 23.9,
+          "p95": 29.0,
+          "p99": 49.29,
+          "max": 74
+        },
+        "mainTextWords": {
+          "min": 75,
+          "mean": 696.74,
+          "p50": 595.5,
+          "p75": 892.0,
+          "p90": 1227.9,
+          "p95": 1551.25,
+          "p99": 3023.22,
+          "max": 4751
+        },
+        "mainTextSentences": {
+          "min": 3,
+          "mean": 30.57,
+          "p50": 26.0,
+          "p75": 39.0,
+          "p90": 56.0,
+          "p95": 66.45,
+          "p99": 101.0,
+          "max": 221
+        },
+        "claimTokens": {
+          "min": 4,
+          "mean": 17.72,
+          "p50": 14.0,
+          "p75": 22.0,
+          "p90": 31.0,
+          "p95": 38.0,
+          "p99": 62.58,
+          "max": 88
+        },
+        "mainTextTokens": {
+          "min": 89,
+          "mean": 858.73,
+          "p50": 726.5,
+          "p75": 1096.5,
+          "p90": 1534.8,
+          "p95": 1968.5,
+          "p99": 3820.6,
+          "max": 5631
+        },
+        "pairedTokens": {
+          "min": 103,
+          "mean": 879.45,
+          "p50": 741.0,
+          "p75": 1120.0,
+          "p90": 1559.1,
+          "p95": 1999.8,
+          "p99": 3854.28,
+          "max": 5650
+        }
+      },
+      "truncation": {
+        "overLimitCount": 667,
+        "overLimitPct": 68.62,
+        "meanExcessWhenTruncated": 614.6,
+        "meanExcessAll": 421.74,
+        "underTopKCount": 0,
+        "underTopKPct": 0.0,
+        "zeroSentenceCount": 0
+      }
+    },
+    "test": {
+      "numSamples": 1225,
+      "metrics": {
+        "claimWords": {
+          "min": 4,
+          "mean": 13.32,
+          "p50": 11.0,
+          "p75": 17.0,
+          "p90": 23.0,
+          "p95": 27.0,
+          "p99": 35.76,
+          "max": 67
+        },
+        "mainTextWords": {
+          "min": 69,
+          "mean": 708.39,
+          "p50": 615.0,
+          "p75": 904.0,
+          "p90": 1258.2,
+          "p95": 1523.0,
+          "p99": 2446.68,
+          "max": 4665
+        },
+        "mainTextSentences": {
+          "min": 3,
+          "mean": 31.3,
+          "p50": 27.0,
+          "p75": 41.0,
+          "p90": 56.0,
+          "p95": 64.8,
+          "p99": 98.52,
+          "max": 174
+        },
+        "claimTokens": {
+          "min": 4,
+          "mean": 16.56,
+          "p50": 14.0,
+          "p75": 20.0,
+          "p90": 29.0,
+          "p95": 34.0,
+          "p99": 45.0,
+          "max": 78
+        },
+        "mainTextTokens": {
+          "min": 86,
+          "mean": 868.18,
+          "p50": 750.0,
+          "p75": 1123.0,
+          "p90": 1542.4,
+          "p95": 1926.8,
+          "p99": 3142.48,
+          "max": 6073
+        },
+        "pairedTokens": {
+          "min": 106,
+          "mean": 887.74,
+          "p50": 766.0,
+          "p75": 1147.0,
+          "p90": 1566.6,
+          "p95": 1951.4,
+          "p99": 3167.8,
+          "max": 6099
+        }
+      },
+      "truncation": {
+        "overLimitCount": 904,
+        "overLimitPct": 73.8,
+        "meanExcessWhenTruncated": 576.34,
+        "meanExcessAll": 425.32,
+        "underTopKCount": 0,
+        "underTopKPct": 0.0,
+        "zeroSentenceCount": 0
+      }
+    }
+  }
+}

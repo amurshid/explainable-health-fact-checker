@@ -1,0 +1,285 @@
+{
+  "backboneName": "microsoft/deberta-v3-base",
+  "socialModes": [
+    "keep",
+    "remove",
+    "replace"
+  ],
+  "prevalenceBySplit": {
+    "train": {
+      "numSamples": 8745,
+      "claimHandleRecords": 4,
+      "claimHandlePct": 0.05,
+      "claimHashtagRecords": 10,
+      "claimHashtagPct": 0.11,
+      "mainHandleRecords": 477,
+      "mainHandlePct": 5.45,
+      "mainHashtagRecords": 295,
+      "mainHashtagPct": 3.37,
+      "anyHandleRecords": 477,
+      "anyHandlePct": 5.45,
+      "anyHashtagRecords": 296,
+      "anyHashtagPct": 3.38,
+      "anySocialRecords": 611,
+      "anySocialPct": 6.99,
+      "sharedHandleAcrossFields": 4,
+      "totalClaimHandles": 4,
+      "totalClaimHashtags": 10,
+      "totalMainHandles": 1292,
+      "totalMainHashtags": 829
+    },
+    "val": {
+      "numSamples": 972,
+      "claimHandleRecords": 1,
+      "claimHandlePct": 0.1,
+      "claimHashtagRecords": 0,
+      "claimHashtagPct": 0.0,
+      "mainHandleRecords": 58,
+      "mainHandlePct": 5.97,
+      "mainHashtagRecords": 31,
+      "mainHashtagPct": 3.19,
+      "anyHandleRecords": 58,
+      "anyHandlePct": 5.97,
+      "anyHashtagRecords": 31,
+      "anyHashtagPct": 3.19,
+      "anySocialRecords": 70,
+      "anySocialPct": 7.2,
+      "sharedHandleAcrossFields": 1,
+      "totalClaimHandles": 1,
+      "totalClaimHashtags": 0,
+      "totalMainHandles": 129,
+      "totalMainHashtags": 53
+    },
+    "test": {
+      "numSamples": 1225,
+      "claimHandleRecords": 0,
+      "claimHandlePct": 0.0,
+      "claimHashtagRecords": 2,
+      "claimHashtagPct": 0.16,
+      "mainHandleRecords": 74,
+      "mainHandlePct": 6.04,
+      "mainHashtagRecords": 43,
+      "mainHashtagPct": 3.51,
+      "anyHandleRecords": 74,
+      "anyHandlePct": 6.04,
+      "anyHashtagRecords": 43,
+      "anyHashtagPct": 3.51,
+      "anySocialRecords": 92,
+      "anySocialPct": 7.51,
+      "sharedHandleAcrossFields": 0,
+      "totalClaimHandles": 0,
+      "totalClaimHashtags": 5,
+      "totalMainHandles": 178,
+      "totalMainHashtags": 173
+    }
+  },
+  "corpusUnkFastVsSlow": {
+    "train": {
+      "fast": {
+        "numTexts": 8745,
+        "totalTokens": 7918986,
+        "meanTokens": 905.54,
+        "totalUnkTokens": 131,
+        "textsWithUnk": 65,
+        "textsWithUnkPct": 0.74
+      },
+      "slow": {
+        "numTexts": 8745,
+        "totalTokens": 7919318,
+        "meanTokens": 905.58,
+        "totalUnkTokens": 0,
+        "textsWithUnk": 0,
+        "textsWithUnkPct": 0.0
+      }
+    },
+    "val": {
+      "fast": {
+        "numTexts": 972,
+        "totalTokens": 851906,
+        "meanTokens": 876.45,
+        "totalUnkTokens": 13,
+        "textsWithUnk": 8,
+        "textsWithUnkPct": 0.82
+      },
+      "slow": {
+        "numTexts": 972,
+        "totalTokens": 851940,
+        "meanTokens": 876.48,
+        "totalUnkTokens": 0,
+        "textsWithUnk": 0,
+        "textsWithUnkPct": 0.0
+      }
+    },
+    "test": {
+      "fast": {
+        "numTexts": 1225,
+        "totalTokens": 1083805,
+        "meanTokens": 884.74,
+        "totalUnkTokens": 33,
+        "textsWithUnk": 8,
+        "textsWithUnkPct": 0.65
+      },
+      "slow": {
+        "numTexts": 1225,
+        "totalTokens": 1083873,
+        "meanTokens": 884.79,
+        "totalUnkTokens": 0,
+        "textsWithUnk": 0,
+        "textsWithUnkPct": 0.0
+      }
+    }
+  },
+  "symbolFragmentation": {
+    "fast": {
+      "handlesRaw": {
+        "uniqueCount": 1092,
+        "meanSubtokens": 4.5,
+        "maxSubtokens": 8
+      },
+      "hashtagsWithHash": {
+        "uniqueCount": 717,
+        "meanSubtokens": 3.84,
+        "maxSubtokens": 11
+      },
+      "hashtagsBareWord": {
+        "uniqueCount": 717,
+        "meanSubtokens": 2.6,
+        "maxSubtokens": 10
+      },
+      "personPlaceholders": {
+        "uniqueCount": 10,
+        "meanSubtokens": 4.0,
+        "maxSubtokens": 4
+      }
+    },
+    "slow": {
+      "handlesRaw": {
+        "uniqueCount": 1092,
+        "meanSubtokens": 4.5,
+        "maxSubtokens": 8
+      },
+      "hashtagsWithHash": {
+        "uniqueCount": 717,
+        "meanSubtokens": 3.84,
+        "maxSubtokens": 11
+      },
+      "hashtagsBareWord": {
+        "uniqueCount": 717,
+        "meanSubtokens": 2.6,
+        "maxSubtokens": 10
+      },
+      "personPlaceholders": {
+        "uniqueCount": 10,
+        "meanSubtokens": 4.0,
+        "maxSubtokens": 4
+      }
+    }
+  },
+  "modeComparisonAffected": {
+    "affectedRecordCount": 773,
+    "perMode": {
+      "keep": {
+        "fastClaim": {
+          "numTexts": 773,
+          "totalTokens": 18293,
+          "meanTokens": 23.66,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "fastCombined": {
+          "numTexts": 773,
+          "totalTokens": 1073597,
+          "meanTokens": 1388.87,
+          "totalUnkTokens": 117,
+          "textsWithUnk": 55,
+          "textsWithUnkPct": 7.12
+        },
+        "slowClaim": {
+          "numTexts": 773,
+          "totalTokens": 18293,
+          "meanTokens": 23.66,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "slowCombined": {
+          "numTexts": 773,
+          "totalTokens": 1073931,
+          "meanTokens": 1389.3,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        }
+      },
+      "remove": {
+        "fastClaim": {
+          "numTexts": 773,
+          "totalTokens": 18255,
+          "meanTokens": 23.62,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "fastCombined": {
+          "numTexts": 773,
+          "totalTokens": 1065385,
+          "meanTokens": 1378.25,
+          "totalUnkTokens": 117,
+          "textsWithUnk": 55,
+          "textsWithUnkPct": 7.12
+        },
+        "slowClaim": {
+          "numTexts": 773,
+          "totalTokens": 18255,
+          "meanTokens": 23.62,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "slowCombined": {
+          "numTexts": 773,
+          "totalTokens": 1065719,
+          "meanTokens": 1378.68,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        }
+      },
+      "replace": {
+        "fastClaim": {
+          "numTexts": 773,
+          "totalTokens": 18275,
+          "meanTokens": 23.64,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "fastCombined": {
+          "numTexts": 773,
+          "totalTokens": 1071770,
+          "meanTokens": 1386.51,
+          "totalUnkTokens": 117,
+          "textsWithUnk": 55,
+          "textsWithUnkPct": 7.12
+        },
+        "slowClaim": {
+          "numTexts": 773,
+          "totalTokens": 18275,
+          "meanTokens": 23.64,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        },
+        "slowCombined": {
+          "numTexts": 773,
+          "totalTokens": 1072104,
+          "meanTokens": 1386.94,
+          "totalUnkTokens": 0,
+          "textsWithUnk": 0,
+          "textsWithUnkPct": 0.0
+        }
+      }
+    }
+  }
+}

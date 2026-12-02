@@ -1,0 +1,40 @@
+{
+  "sourceSplit": "train",
+  "totalTrainRecords": 8745,
+  "labelOrder": [
+    "false",
+    "mixture",
+    "true",
+    "unproven"
+  ],
+  "classCounts": {
+    "false": 2689,
+    "mixture": 1284,
+    "true": 4528,
+    "unproven": 244
+  },
+  "inverseWeights": {
+    "false": 0.813035,
+    "mixture": 1.702687,
+    "true": 0.482829,
+    "unproven": 8.960041
+  },
+  "sqrtWeights": {
+    "false": 0.901684,
+    "mixture": 1.30487,
+    "true": 0.694859,
+    "unproven": 2.993333
+  },
+  "inverseWeightsList": [
+    0.813035,
+    1.702687,
+    0.482829,
+    8.960041
+  ],
+  "sqrtWeightsList": [
+    0.901684,
+    1.30487,
+    0.694859,
+    2.993333
+  ]
+}

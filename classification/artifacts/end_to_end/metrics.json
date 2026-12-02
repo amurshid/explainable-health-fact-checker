@@ -1,0 +1,116 @@
+{
+  "experimentName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+  "evaluationSplit": "test_end_to_end_retrieved",
+  "numSamples": 1225,
+  "temperature": 1.0,
+  "primaryMetrics": {
+    "macroF1": 0.508287,
+    "macroPrecision": 0.511801,
+    "macroRecall": 0.517074,
+    "mcc": 0.450171,
+    "macroPrAuc": 0.556469,
+    "weightedF1": 0.659916
+  },
+  "microMetrics": {
+    "microPrecision": 0.666939,
+    "microRecall": 0.666939,
+    "microF1": 0.666939
+  },
+  "calibrationMetrics": {
+    "unweightedLogLoss": 0.934384,
+    "ece": 0.126844,
+    "eceNumBins": 15
+  },
+  "perClass": {
+    "false": {
+      "precision": 0.715789,
+      "recall": 0.534031,
+      "f1": 0.611694,
+      "prAuc": 0.731608,
+      "support": 382
+    },
+    "mixture": {
+      "precision": 0.257862,
+      "recall": 0.246988,
+      "f1": 0.252308,
+      "prAuc": 0.274474,
+      "support": 166
+    },
+    "true": {
+      "precision": 0.764463,
+      "recall": 0.872642,
+      "f1": 0.814978,
+      "prAuc": 0.89745,
+      "support": 636
+    },
+    "unproven": {
+      "precision": 0.309091,
+      "recall": 0.414634,
+      "f1": 0.354167,
+      "prAuc": 0.322343,
+      "support": 41
+    }
+  },
+  "criticalErrors": {
+    "truePredictedAsFalse": 29,
+    "falsePredictedAsTrue": 86,
+    "totalCriticalInversions": 115,
+    "rateOverAllClaimsPct": 9.39,
+    "rateOverTrueFalseClaimsPct": 11.3
+  },
+  "confusionMatrixRowPct": {
+    "false": {
+      "false": 53.4,
+      "mixture": 18.3,
+      "true": 22.5,
+      "unproven": 5.8
+    },
+    "mixture": {
+      "false": 23.5,
+      "mixture": 24.7,
+      "true": 45.8,
+      "unproven": 6.0
+    },
+    "true": {
+      "false": 4.6,
+      "mixture": 7.2,
+      "true": 87.3,
+      "unproven": 0.9
+    },
+    "unproven": {
+      "false": 31.7,
+      "mixture": 4.9,
+      "true": 22.0,
+      "unproven": 41.5
+    }
+  },
+  "confusionMatrixCountsInternal": [
+    [
+      204,
+      70,
+      86,
+      22
+    ],
+    [
+      39,
+      41,
+      76,
+      10
+    ],
+    [
+      29,
+      46,
+      555,
+      6
+    ],
+    [
+      13,
+      2,
+      9,
+      17
+    ]
+  ],
+  "auxiliaryMetrics": {
+    "accuracy": 0.666939
+  }
+}

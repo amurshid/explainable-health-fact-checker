@@ -1,0 +1,602 @@
+{
+  "experimentName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+  "temperature": 1.087172,
+  "goldPredictionsSource": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/test_gold/predictions_calibrated.csv",
+  "goldMetrics": {
+    "subsetName": "gold_test_calibrated",
+    "numSamples": 1225,
+    "primaryMetrics": {
+      "macroF1": 0.670527,
+      "macroPrecision": 0.667733,
+      "macroRecall": 0.676814,
+      "mcc": 0.688962,
+      "macroPrAuc": 0.718586,
+      "weightedF1": 0.810241
+    },
+    "microMetrics": {
+      "microPrecision": 0.804082,
+      "microRecall": 0.804082,
+      "microF1": 0.804082
+    },
+    "calibrationMetrics": {
+      "unweightedLogLoss": 0.536743,
+      "ece": 0.058448
+    },
+    "perClass": {
+      "false": {
+        "precision": 0.793451,
+        "recall": 0.824607,
+        "f1": 0.808729,
+        "prAuc": 0.902866,
+        "support": 382
+      },
+      "mixture": {
+        "precision": 0.465347,
+        "recall": 0.566265,
+        "f1": 0.51087,
+        "prAuc": 0.497554,
+        "support": 166
+      },
+      "true": {
+        "precision": 0.950596,
+        "recall": 0.877358,
+        "f1": 0.91251,
+        "prAuc": 0.979205,
+        "support": 636
+      },
+      "unproven": {
+        "precision": 0.461538,
+        "recall": 0.439024,
+        "f1": 0.45,
+        "prAuc": 0.494718,
+        "support": 41
+      }
+    },
+    "criticalErrors": {
+      "truePredictedAsFalse": 18,
+      "falsePredictedAsTrue": 11,
+      "totalCriticalInversions": 29,
+      "rateOverAllClaimsPct": 2.37,
+      "rateOverTrueFalseClaimsPct": 2.85
+    },
+    "confusionMatrixRowPct": {
+      "false": {
+        "false": 82.5,
+        "mixture": 12.8,
+        "true": 2.9,
+        "unproven": 1.8
+      },
+      "mixture": {
+        "false": 27.1,
+        "mixture": 56.6,
+        "true": 10.2,
+        "unproven": 6.0
+      },
+      "true": {
+        "false": 2.8,
+        "mixture": 8.8,
+        "true": 87.7,
+        "unproven": 0.6
+      },
+      "unproven": {
+        "false": 46.3,
+        "mixture": 7.3,
+        "true": 2.4,
+        "unproven": 43.9
+      }
+    },
+    "confusionMatrixCountsInternal": [
+      [
+        315,
+        49,
+        11,
+        7
+      ],
+      [
+        45,
+        94,
+        17,
+        10
+      ],
+      [
+        18,
+        56,
+        558,
+        4
+      ],
+      [
+        19,
+        3,
+        1,
+        18
+      ]
+    ]
+  },
+  "retrievedMetrics": {
+    "subsetName": "retrieved_test_calibrated",
+    "numSamples": 1225,
+    "primaryMetrics": {
+      "macroF1": 0.508287,
+      "macroPrecision": 0.511801,
+      "macroRecall": 0.517074,
+      "mcc": 0.450171,
+      "macroPrAuc": 0.556857,
+      "weightedF1": 0.659916
+    },
+    "microMetrics": {
+      "microPrecision": 0.666939,
+      "microRecall": 0.666939,
+      "microF1": 0.666939
+    },
+    "calibrationMetrics": {
+      "unweightedLogLoss": 0.909484,
+      "ece": 0.106821
+    },
+    "perClass": {
+      "false": {
+        "precision": 0.715789,
+        "recall": 0.534031,
+        "f1": 0.611694,
+        "prAuc": 0.731747,
+        "support": 382
+      },
+      "mixture": {
+        "precision": 0.257862,
+        "recall": 0.246988,
+        "f1": 0.252308,
+        "prAuc": 0.27524,
+        "support": 166
+      },
+      "true": {
+        "precision": 0.764463,
+        "recall": 0.872642,
+        "f1": 0.814978,
+        "prAuc": 0.897727,
+        "support": 636
+      },
+      "unproven": {
+        "precision": 0.309091,
+        "recall": 0.414634,
+        "f1": 0.354167,
+        "prAuc": 0.322711,
+        "support": 41
+      }
+    },
+    "criticalErrors": {
+      "truePredictedAsFalse": 29,
+      "falsePredictedAsTrue": 86,
+      "totalCriticalInversions": 115,
+      "rateOverAllClaimsPct": 9.39,
+      "rateOverTrueFalseClaimsPct": 11.3
+    },
+    "confusionMatrixRowPct": {
+      "false": {
+        "false": 53.4,
+        "mixture": 18.3,
+        "true": 22.5,
+        "unproven": 5.8
+      },
+      "mixture": {
+        "false": 23.5,
+        "mixture": 24.7,
+        "true": 45.8,
+        "unproven": 6.0
+      },
+      "true": {
+        "false": 4.6,
+        "mixture": 7.2,
+        "true": 87.3,
+        "unproven": 0.9
+      },
+      "unproven": {
+        "false": 31.7,
+        "mixture": 4.9,
+        "true": 22.0,
+        "unproven": 41.5
+      }
+    },
+    "confusionMatrixCountsInternal": [
+      [
+        204,
+        70,
+        86,
+        22
+      ],
+      [
+        39,
+        41,
+        76,
+        10
+      ],
+      [
+        29,
+        46,
+        555,
+        6
+      ],
+      [
+        13,
+        2,
+        9,
+        17
+      ]
+    ]
+  },
+  "stratifiedHitMiss": {
+    "articleHit": {
+      "subsetName": "article_hit",
+      "numSamples": 883,
+      "primaryMetrics": {
+        "macroF1": 0.52737,
+        "macroPrecision": 0.5292,
+        "macroRecall": 0.538446,
+        "mcc": 0.481638,
+        "macroPrAuc": 0.590601,
+        "weightedF1": 0.667526
+      },
+      "microMetrics": {
+        "microPrecision": 0.674972,
+        "microRecall": 0.674972,
+        "microF1": 0.674972
+      },
+      "calibrationMetrics": {
+        "unweightedLogLoss": 0.870357,
+        "ece": 0.103388
+      },
+      "perClass": {
+        "false": {
+          "precision": 0.73617,
+          "recall": 0.558065,
+          "f1": 0.634862,
+          "prAuc": 0.777603,
+          "support": 310
+        },
+        "mixture": {
+          "precision": 0.301887,
+          "recall": 0.278261,
+          "f1": 0.289593,
+          "prAuc": 0.304625,
+          "support": 115
+        },
+        "true": {
+          "precision": 0.759596,
+          "recall": 0.888889,
+          "f1": 0.819172,
+          "prAuc": 0.905892,
+          "support": 423
+        },
+        "unproven": {
+          "precision": 0.319149,
+          "recall": 0.428571,
+          "f1": 0.365854,
+          "prAuc": 0.374284,
+          "support": 35
+        }
+      },
+      "criticalErrors": {
+        "truePredictedAsFalse": 20,
+        "falsePredictedAsTrue": 68,
+        "totalCriticalInversions": 88,
+        "rateOverAllClaimsPct": 9.97,
+        "rateOverTrueFalseClaimsPct": 12.01
+      },
+      "confusionMatrixRowPct": {
+        "false": {
+          "false": 55.8,
+          "mixture": 16.1,
+          "true": 21.9,
+          "unproven": 6.1
+        },
+        "mixture": {
+          "false": 25.2,
+          "mixture": 27.8,
+          "true": 39.1,
+          "unproven": 7.8
+        },
+        "true": {
+          "false": 4.7,
+          "mixture": 5.4,
+          "true": 88.9,
+          "unproven": 0.9
+        },
+        "unproven": {
+          "false": 37.1,
+          "mixture": 2.9,
+          "true": 17.1,
+          "unproven": 42.9
+        }
+      },
+      "confusionMatrixCountsInternal": [
+        [
+          173,
+          50,
+          68,
+          19
+        ],
+        [
+          29,
+          32,
+          45,
+          9
+        ],
+        [
+          20,
+          23,
+          376,
+          4
+        ],
+        [
+          13,
+          1,
+          6,
+          15
+        ]
+      ]
+    },
+    "articleMiss": {
+      "subsetName": "article_miss",
+      "numSamples": 342,
+      "primaryMetrics": {
+        "macroF1": 0.443324,
+        "macroPrecision": 0.453676,
+        "macroRecall": 0.445184,
+        "mcc": 0.328657,
+        "macroPrAuc": 0.466533,
+        "weightedF1": 0.639984
+      },
+      "microMetrics": {
+        "microPrecision": 0.646199,
+        "microRecall": 0.646199,
+        "microF1": 0.646199
+      },
+      "calibrationMetrics": {
+        "unweightedLogLoss": 1.010506,
+        "ece": 0.121272
+      },
+      "perClass": {
+        "false": {
+          "precision": 0.62,
+          "recall": 0.430556,
+          "f1": 0.508197,
+          "prAuc": 0.537207,
+          "support": 72
+        },
+        "mixture": {
+          "precision": 0.169811,
+          "recall": 0.176471,
+          "f1": 0.173077,
+          "prAuc": 0.233704,
+          "support": 51
+        },
+        "true": {
+          "precision": 0.774892,
+          "recall": 0.840376,
+          "f1": 0.806306,
+          "prAuc": 0.883992,
+          "support": 213
+        },
+        "unproven": {
+          "precision": 0.25,
+          "recall": 0.333333,
+          "f1": 0.285714,
+          "prAuc": 0.211229,
+          "support": 6
+        }
+      },
+      "criticalErrors": {
+        "truePredictedAsFalse": 9,
+        "falsePredictedAsTrue": 18,
+        "totalCriticalInversions": 27,
+        "rateOverAllClaimsPct": 7.89,
+        "rateOverTrueFalseClaimsPct": 9.47
+      },
+      "confusionMatrixRowPct": {
+        "false": {
+          "false": 43.1,
+          "mixture": 27.8,
+          "true": 25.0,
+          "unproven": 4.2
+        },
+        "mixture": {
+          "false": 19.6,
+          "mixture": 17.6,
+          "true": 60.8,
+          "unproven": 2.0
+        },
+        "true": {
+          "false": 4.2,
+          "mixture": 10.8,
+          "true": 84.0,
+          "unproven": 0.9
+        },
+        "unproven": {
+          "false": 0.0,
+          "mixture": 16.7,
+          "true": 50.0,
+          "unproven": 33.3
+        }
+      },
+      "confusionMatrixCountsInternal": [
+        [
+          31,
+          20,
+          18,
+          3
+        ],
+        [
+          10,
+          9,
+          31,
+          1
+        ],
+        [
+          9,
+          23,
+          179,
+          2
+        ],
+        [
+          0,
+          1,
+          3,
+          2
+        ]
+      ]
+    },
+    "articleHitSentenceMatch": {
+      "subsetName": "article_hit_sentence_match",
+      "numSamples": 883,
+      "primaryMetrics": {
+        "macroF1": 0.52737,
+        "macroPrecision": 0.5292,
+        "macroRecall": 0.538446,
+        "mcc": 0.481638,
+        "macroPrAuc": 0.590601,
+        "weightedF1": 0.667526
+      },
+      "microMetrics": {
+        "microPrecision": 0.674972,
+        "microRecall": 0.674972,
+        "microF1": 0.674972
+      },
+      "calibrationMetrics": {
+        "unweightedLogLoss": 0.870357,
+        "ece": 0.103388
+      },
+      "perClass": {
+        "false": {
+          "precision": 0.73617,
+          "recall": 0.558065,
+          "f1": 0.634862,
+          "prAuc": 0.777603,
+          "support": 310
+        },
+        "mixture": {
+          "precision": 0.301887,
+          "recall": 0.278261,
+          "f1": 0.289593,
+          "prAuc": 0.304625,
+          "support": 115
+        },
+        "true": {
+          "precision": 0.759596,
+          "recall": 0.888889,
+          "f1": 0.819172,
+          "prAuc": 0.905892,
+          "support": 423
+        },
+        "unproven": {
+          "precision": 0.319149,
+          "recall": 0.428571,
+          "f1": 0.365854,
+          "prAuc": 0.374284,
+          "support": 35
+        }
+      },
+      "criticalErrors": {
+        "truePredictedAsFalse": 20,
+        "falsePredictedAsTrue": 68,
+        "totalCriticalInversions": 88,
+        "rateOverAllClaimsPct": 9.97,
+        "rateOverTrueFalseClaimsPct": 12.01
+      },
+      "confusionMatrixRowPct": {
+        "false": {
+          "false": 55.8,
+          "mixture": 16.1,
+          "true": 21.9,
+          "unproven": 6.1
+        },
+        "mixture": {
+          "false": 25.2,
+          "mixture": 27.8,
+          "true": 39.1,
+          "unproven": 7.8
+        },
+        "true": {
+          "false": 4.7,
+          "mixture": 5.4,
+          "true": 88.9,
+          "unproven": 0.9
+        },
+        "unproven": {
+          "false": 37.1,
+          "mixture": 2.9,
+          "true": 17.1,
+          "unproven": 42.9
+        }
+      },
+      "confusionMatrixCountsInternal": [
+        [
+          173,
+          50,
+          68,
+          19
+        ],
+        [
+          29,
+          32,
+          45,
+          9
+        ],
+        [
+          20,
+          23,
+          376,
+          4
+        ],
+        [
+          13,
+          1,
+          6,
+          15
+        ]
+      ]
+    },
+    "articleHitNoSentenceMatch": {
+      "subsetName": "article_hit_no_sentence_match",
+      "numSamples": 0
+    }
+  },
+  "concordance": {
+    "allTest": {
+      "slice": "All Test (n=1225)",
+      "numSamples": 1225,
+      "bothCorrect": 734,
+      "bothCorrectPct": 59.9,
+      "goldOnlyCorrect": 251,
+      "goldOnlyCorrectPct": 20.5,
+      "retrievedOnlyCorrect": 83,
+      "retrievedOnlyCorrectPct": 6.8,
+      "bothWrong": 157,
+      "bothWrongPct": 12.8,
+      "predictionAgreementPct": 67.1
+    },
+    "articleHit": {
+      "slice": "Article Hit",
+      "numSamples": 883,
+      "bothCorrect": 539,
+      "bothCorrectPct": 61.0,
+      "goldOnlyCorrect": 162,
+      "goldOnlyCorrectPct": 18.3,
+      "retrievedOnlyCorrect": 57,
+      "retrievedOnlyCorrectPct": 6.5,
+      "bothWrong": 125,
+      "bothWrongPct": 14.2,
+      "predictionAgreementPct": 69.2
+    },
+    "articleMiss": {
+      "slice": "Article Miss",
+      "numSamples": 342,
+      "bothCorrect": 195,
+      "bothCorrectPct": 57.0,
+      "goldOnlyCorrect": 89,
+      "goldOnlyCorrectPct": 26.0,
+      "retrievedOnlyCorrect": 26,
+      "retrievedOnlyCorrectPct": 7.6,
+      "bothWrong": 32,
+      "bothWrongPct": 9.4,
+      "predictionAgreementPct": 61.7
+    }
+  }
+}

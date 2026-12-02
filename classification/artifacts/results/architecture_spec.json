@@ -1,0 +1,25 @@
+{
+  "backboneName": "microsoft/deberta-v3-base",
+  "poolingStrategy": "AttentionMaskedMeanMaxPooling (768 + 768 = 1536)",
+  "classifierHead": "Linear(1536->512) -> LayerNorm(512) -> GELU -> Dropout(0.2) -> Linear(512->4)",
+  "outputType": "Raw unnormalized logits (no Softmax)",
+  "numericalPrecision": "torch.float32",
+  "dynamicPaddingVerified": true,
+  "sanityBatchInputShape": [
+    4,
+    178
+  ],
+  "sanityBatchLogitsShape": [
+    4,
+    4
+  ],
+  "nanOrInfDetected": false,
+  "parameterBreakdown": {
+    "backboneTotalParams": 183831552,
+    "backboneTrainableParams": 183831552,
+    "headTotalParams": 790020,
+    "headTrainableParams": 790020,
+    "totalParams": 184621572,
+    "totalTrainableParams": 184621572
+  }
+}

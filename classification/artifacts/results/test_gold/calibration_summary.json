@@ -1,0 +1,42 @@
+{
+  "method": "temperature_scaling",
+  "fittedOnSplit": "val",
+  "objective": "unweighted_log_loss",
+  "optimalTemperature": 1.0871716771392013,
+  "optimizerEvaluations": 16,
+  "optimalValUnweightedLogLoss": 0.5246878106427787,
+  "argmaxInvarianceVerified": true,
+  "valLogitsSource": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/logits.npy",
+  "validation": {
+    "raw": {
+      "unweightedLogLoss": 0.5272153959158093,
+      "ece": 0.05617474913653347,
+      "macroPrAuc": 0.744938936768957,
+      "macroF1": 0.7014704107773885,
+      "mcc": 0.701107416013113
+    },
+    "calibrated": {
+      "unweightedLogLoss": 0.5246878106687252,
+      "ece": 0.04585905195473434,
+      "macroPrAuc": 0.7448754394130392,
+      "macroF1": 0.7014704107773885,
+      "mcc": 0.701107416013113
+    }
+  },
+  "testGold": {
+    "raw": {
+      "unweightedLogLoss": 0.541021711119711,
+      "ece": 0.07658896904200947,
+      "macroPrAuc": 0.7174552798283567,
+      "macroF1": 0.6705272314772428,
+      "mcc": 0.6889615376737497
+    },
+    "calibrated": {
+      "unweightedLogLoss": 0.5367430561518601,
+      "ece": 0.05844751390845721,
+      "macroPrAuc": 0.7185855482633844,
+      "macroF1": 0.6705272314772428,
+      "mcc": 0.6889615376737497
+    }
+  }
+}

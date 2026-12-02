@@ -1,0 +1,160 @@
+{
+  "step": "1.6_eda_consolidation",
+  "edaDirectory": "C:\\_Mestrado\\EDS_6352_NaturalLanguageProcessing\\Final Project\\explainable-health-fact-checker\\classification\\artifacts\\eda",
+  "configPath": "C:\\_Mestrado\\EDS_6352_NaturalLanguageProcessing\\Final Project\\explainable-health-fact-checker\\classification\\config\\experiment_config.json",
+  "lockedEdaDecisions": {
+    "backboneName": "microsoft/deberta-v3-base",
+    "useFastTokenizer": false,
+    "maxSeqLengthCeiling": 512,
+    "defaultTopK": 3,
+    "sentenceSplitter": "nltk.punkt_tab",
+    "primaryMetric": "macro_f1",
+    "precisionMode": "fp32_only",
+    "socialAblationModes": [
+      "keep",
+      "remove",
+      "replace"
+    ]
+  },
+  "keyFindings": {
+    "splitIntegrity": "Official train (8745), val (972), and test (1225) splits verified with zero leakage.",
+    "classImbalance": "Severe class imbalance (unproven = 244 train rows); class weights computed on train only.",
+    "truncationRisk": "Majority of full main_text articles exceed 512 tokens; gold evidence selection in Step 2 is required.",
+    "tokenizerByteFallback": "Fast tokenizer produced 177 [UNK] tokens vs 0 for slow tokenizer; use_fast=False is locked.",
+    "socialPrevalenceSkew": "unproven class exhibits 20.08% social symbol prevalence in train, justifying Ablation B on validation Macro-F1."
+  },
+  "referencedArtifacts": {
+    "splitIntegrityJson": "eda_split_integrity.json",
+    "classDistributionCsv": "eda_class_distribution.csv",
+    "classDistributionPlot": "eda_class_distribution.png",
+    "classWeightsJson": "class_weights.json",
+    "tokenLengthSummaryJson": "eda_token_length_summary.json",
+    "tokenLengthByClassCsv": "eda_token_lengths_by_class.csv",
+    "tokenLengthsPlot": "eda_token_lengths.png",
+    "socialTokensSummaryJson": "eda_social_tokens_summary.json",
+    "socialTokensByClassCsv": "eda_social_tokens_by_class.csv",
+    "socialExamplesCsv": "eda_social_tokenization_examples.csv",
+    "socialPrevalencePlot": "eda_social_prevalence.png",
+    "subwordFragmentationPlot": "eda_subword_fragmentation.png"
+  },
+  "classWeightsReference": {
+    "computedOnSplit": "train",
+    "totalTrainSamples": 8745,
+    "labelOrder": [
+      "false",
+      "mixture",
+      "true",
+      "unproven"
+    ],
+    "trainClassCounts": {
+      "false": 2689,
+      "mixture": 1284,
+      "true": 4528,
+      "unproven": 244
+    },
+    "inverse": [
+      0.813035,
+      1.702687,
+      0.482829,
+      8.960041
+    ],
+    "sqrtInverse": [
+      0.901684,
+      1.30487,
+      0.694859,
+      2.993333
+    ]
+  },
+  "splitIntegrityReference": {
+    "classifierInputColumns": [
+      "claim",
+      "main_text"
+    ],
+    "excludedTargetLeakageColumns": [
+      "explanation"
+    ],
+    "perSplitStats": {
+      "train": {
+        "rowCount": 8745,
+        "expectedCount": 8745,
+        "matchesExpected": true,
+        "nullCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "blankCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "invalidLabelCount": 0,
+        "duplicateClaimIdCount": 0,
+        "duplicateClaimTextCount": 0
+      },
+      "val": {
+        "rowCount": 972,
+        "expectedCount": 972,
+        "matchesExpected": true,
+        "nullCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "blankCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "invalidLabelCount": 0,
+        "duplicateClaimIdCount": 0,
+        "duplicateClaimTextCount": 0
+      },
+      "test": {
+        "rowCount": 1225,
+        "expectedCount": 1225,
+        "matchesExpected": true,
+        "nullCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "blankCounts": {
+          "claim": 0,
+          "main_text": 0,
+          "label": 0
+        },
+        "invalidLabelCount": 0,
+        "duplicateClaimIdCount": 0,
+        "duplicateClaimTextCount": 0
+      }
+    },
+    "crossSplitOverlap": {
+      "train_vs_val": {
+        "sharedClaimIdCount": 0,
+        "sharedClaimTextCount": 0
+      },
+      "train_vs_test": {
+        "sharedClaimIdCount": 0,
+        "sharedClaimTextCount": 0
+      },
+      "val_vs_test": {
+        "sharedClaimIdCount": 0,
+        "sharedClaimTextCount": 0
+      }
+    },
+    "imbalanceRatios": {
+      "train": 18.56,
+      "val": 18.67,
+      "test": 15.51
+    }
+  },
+  "tokenLengthReferenceKeys": [
+    "backboneName",
+    "sentenceTokenizerUsed",
+    "maxTokenLimit",
+    "defaultTopK",
+    "specialTokensAdded",
+    "splitStats"
+  ]
+}

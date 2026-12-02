@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-01T11:38:20.576305+00:00",
+  "projectInfo": {
+    "dataset": "PUBHEALTH",
+    "task": "4-class veracity classification",
+    "labelsOrder": [
+      "false",
+      "mixture",
+      "true",
+      "unproven"
+    ],
+    "decisionMetric": "valMacroF1",
+    "precisionPolicy": "FP32_ONLY"
+  },
+  "ablationWinners": {
+    "ablationA_evidence": {
+      "candidateId": "headTail",
+      "expName": "ablationA_headTail",
+      "valMacroF1": 0.601513
+    },
+    "ablationB_social": {
+      "candidateId": "keep",
+      "expName": "ablationA_headTail",
+      "valMacroF1": 0.601513
+    },
+    "ablationC_hyperparams": {
+      "candidateId": "max_len_512_reg_drop03_ls005",
+      "expName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+      "bestEpoch": 3,
+      "valMacroF1": 0.70147
+    }
+  },
+  "ablationSummary": {
+    "totalExperiments": 14,
+    "countsByStage": {
+      "ablationA": 4,
+      "ablationB": 3,
+      "ablationC": 7
+    }
+  },
+  "championModel": {
+    "expName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+    "candidateId": "max_len_512_reg_drop03_ls005",
+    "bestEpoch": 3,
+    "hyperparams": {
+      "backboneName": "microsoft/deberta-v3-base",
+      "strategyKey": "headTail",
+      "socialMode": "keep",
+      "maxLength": 512,
+      "weightScheme": "sqrt",
+      "lrBackbone": 2e-05,
+      "lrMlpHead": 0.0001,
+      "weightDecay": 0.01,
+      "dropoutProb": 0.3,
+      "labelSmoothing": 0.05,
+      "warmupRatio": 0.1,
+      "gradClipMaxNorm": 1.0,
+      "seed": 42,
+      "precision": "float32",
+      "mixedPrecisionEnabled": false,
+      "poolingType": "attentionMaskedMeanMaxConcat1536",
+      "mlpHiddenDim": 512,
+      "numClasses": 4
+    },
+    "validationMetrics": {
+      "valMacroF1": 0.70147,
+      "valMcc": 0.701107,
+      "valMacroPrAuc": 0.744939,
+      "valWeightedF1": 0.816889,
+      "valUnweightedLogLoss": 0.527215,
+      "valEce": 0.056175,
+      "valCriticalErrorRatePct": 1.75,
+      "perClassF1": {
+        "false": 0.839546,
+        "mixture": 0.507837,
+        "true": 0.905307,
+        "unproven": 0.553191
+      }
+    },
+    "calibration": {
+      "temperatureScalingFitted": false,
+      "temperatureT": 1.0,
+      "notes": "To be fitted on validation logits.npy in Notebook 03 (Step 5.2)."
+    }
+  },
+  "artifactPathsRelative": {
+    "bestModelDir": "classification/artifacts/checkpoints/ablationC_headTail_keep_maxLen512_regDrop03Ls005/best_model",
+    "valLogitsPath": "classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/logits.npy",
+    "valPredictionsPath": "classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/predictions.csv",
+    "valMetricsPath": "classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/metrics.json",
+    "historyJsonPath": "classification/artifacts/checkpoints/ablationC_headTail_keep_maxLen512_regDrop03Ls005/history.json",
+    "stepHistoryCsvPath": "classification/artifacts/checkpoints/ablationC_headTail_keep_maxLen512_regDrop03Ls005/step_history.csv",
+    "ablationMasterCsvPath": "classification/artifacts/results/ablation_summary/ablation_master_summary.csv",
+    "ablationProgressionPlotPath": "classification/artifacts/results/ablation_summary/ablation_progression_a_to_c.png",
+    "championCurvesPlotPath": "classification/artifacts/results/ablation_summary/champion_training_curves.png"
+  },
+  "calibration": {
+    "method": "temperature_scaling",
+    "fittedOnSplit": "val",
+    "objective": "unweighted_log_loss",
+    "temperature": 1.0871716771392013,
+    "valLogLossBefore": 0.5272153959158093,
+    "valLogLossAfter": 0.5246878106687252,
+    "valEceBefore": 0.05617474913653347,
+    "valEceAfter": 0.04585905195473434,
+    "testGoldLogLossBefore": 0.541021711119711,
+    "testGoldLogLossAfter": 0.5367430561518601,
+    "testGoldEceBefore": 0.07658896904200947,
+    "testGoldEceAfter": 0.05844751390845721
+  }
+}

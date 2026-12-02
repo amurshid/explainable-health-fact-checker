@@ -1,0 +1,27 @@
+{
+  "backboneName": "microsoft/deberta-v3-base",
+  "numClasses": 4,
+  "mlpHiddenDim": 512,
+  "dropoutProb": 0.2,
+  "bestEpoch": 4,
+  "bestValMacroF1": 0.601513,
+  "trainConfig": {
+    "strategyKey": "headTail",
+    "socialMode": "keep",
+    "maxLength": 384,
+    "weightScheme": "sqrt",
+    "labelSmoothing": 0.0,
+    "lrBackbone": 2e-05,
+    "lrMlpHead": 0.0001,
+    "weightDecay": 0.01,
+    "warmupRatio": 0.1,
+    "maxGradNorm": 1.0,
+    "physicalBatchSize": 8,
+    "gradAccumSteps": 2,
+    "maxEpochs": 5,
+    "earlyStoppingPatience": 2,
+    "mlpHiddenDim": 512,
+    "dropoutProb": 0.2,
+    "seed": 42
+  }
+}

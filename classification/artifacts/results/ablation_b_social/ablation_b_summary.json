@@ -1,0 +1,22 @@
+{
+  "ablationName": "ablation_b_social",
+  "fixedEvidenceStrategy": "headTail",
+  "fixedControls": {
+    "maxLength": 384,
+    "weightScheme": "sqrt",
+    "lrBackbone": 2e-05,
+    "lrMlpHead": 0.0001,
+    "dropout": 0.2,
+    "labelSmoothing": 0.0,
+    "epochs": 5,
+    "patience": 2,
+    "seed": 42
+  },
+  "winnerSocialMode": "keep",
+  "winnerExpName": "ablationA_headTail",
+  "winnerValMacroF1": 0.601513,
+  "baselineKeepValMacroF1": 0.601513,
+  "deltaVsKeep": 0.0,
+  "comparisonCsvPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablation_b_social/ablation_b_comparison.csv",
+  "comparisonPlotPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablation_b_social/ablation_b_macro_f1_and_per_class.png"
+}

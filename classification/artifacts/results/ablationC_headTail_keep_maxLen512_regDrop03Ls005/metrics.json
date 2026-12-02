@@ -1,0 +1,167 @@
+{
+  "expName": "ablationC_headTail_keep_maxLen512_regDrop03Ls005",
+  "split": "val",
+  "metadata": {
+    "bestEpoch": 3,
+    "trainConfig": {
+      "strategyKey": "headTail",
+      "socialMode": "keep",
+      "maxLength": 512,
+      "weightScheme": "sqrt",
+      "labelSmoothing": 0.05,
+      "lrBackbone": 2e-05,
+      "lrMlpHead": 0.0001,
+      "weightDecay": 0.01,
+      "warmupRatio": 0.1,
+      "maxGradNorm": 1.0,
+      "physicalBatchSize": 8,
+      "gradAccumSteps": 2,
+      "maxEpochs": 5,
+      "earlyStoppingPatience": 2,
+      "mlpHiddenDim": 512,
+      "dropoutProb": 0.3,
+      "seed": 42
+    }
+  },
+  "metrics": {
+    "macroF1": 0.70147,
+    "macroPrecision": 0.7185,
+    "macroRecall": 0.695034,
+    "microF1": 0.8107,
+    "microPrecision": 0.8107,
+    "microRecall": 0.8107,
+    "weightedF1": 0.816889,
+    "mcc": 0.701107,
+    "macroPrAuc": 0.744939,
+    "unweightedLogLoss": 0.527215,
+    "ece": 0.056175,
+    "criticalErrorCount": 17,
+    "criticalErrorRatePct": 1.75,
+    "totalSamples": 972,
+    "perClass": {
+      "false": {
+        "precision": 0.811912,
+        "recall": 0.869128,
+        "f1": 0.839546,
+        "prAuc": 0.906774,
+        "support": 298
+      },
+      "mixture": {
+        "precision": 0.460227,
+        "recall": 0.566434,
+        "f1": 0.507837,
+        "prAuc": 0.518985,
+        "support": 143
+      },
+      "true": {
+        "precision": 0.95186,
+        "recall": 0.863095,
+        "f1": 0.905307,
+        "prAuc": 0.97892,
+        "support": 504
+      },
+      "unproven": {
+        "precision": 0.65,
+        "recall": 0.481481,
+        "f1": 0.553191,
+        "prAuc": 0.575076,
+        "support": 27
+      }
+    },
+    "confusionMatrix": {
+      "labelsOrder": [
+        "false",
+        "mixture",
+        "true",
+        "unproven"
+      ],
+      "rowNormalizedPct": [
+        [
+          86.9,
+          10.7,
+          2.0,
+          0.3
+        ],
+        [
+          30.1,
+          56.6,
+          9.8,
+          3.5
+        ],
+        [
+          2.2,
+          11.3,
+          86.3,
+          0.2
+        ],
+        [
+          22.2,
+          22.2,
+          7.4,
+          48.1
+        ]
+      ],
+      "formattedPctTable": [
+        {
+          "trueLabel": "false",
+          "pred_false": "86.9%",
+          "pred_mixture": "10.7%",
+          "pred_true": "2.0%",
+          "pred_unproven": "0.3%"
+        },
+        {
+          "trueLabel": "mixture",
+          "pred_false": "30.1%",
+          "pred_mixture": "56.6%",
+          "pred_true": "9.8%",
+          "pred_unproven": "3.5%"
+        },
+        {
+          "trueLabel": "true",
+          "pred_false": "2.2%",
+          "pred_mixture": "11.3%",
+          "pred_true": "86.3%",
+          "pred_unproven": "0.2%"
+        },
+        {
+          "trueLabel": "unproven",
+          "pred_false": "22.2%",
+          "pred_mixture": "22.2%",
+          "pred_true": "7.4%",
+          "pred_unproven": "48.1%"
+        }
+      ],
+      "internalAuditCounts": [
+        [
+          259,
+          32,
+          6,
+          1
+        ],
+        [
+          43,
+          81,
+          14,
+          5
+        ],
+        [
+          11,
+          57,
+          435,
+          1
+        ],
+        [
+          6,
+          6,
+          2,
+          13
+        ]
+      ]
+    }
+  },
+  "artifacts": {
+    "logitsPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/logits.npy",
+    "predictionsPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/predictions.csv",
+    "confusionMatrixPlotPath": "/content/drive/MyDrive/eds6352-final/classification/artifacts/results/ablationC_headTail_keep_maxLen512_regDrop03Ls005/plots/confusion_matrix_val_pct.png"
+  }
+}
