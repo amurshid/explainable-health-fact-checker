@@ -1,0 +1,69 @@
+{
+  "by_split": {
+    "train": {
+      "claims": 8745,
+      "claim_with_handle_or_hashtag_pct": 0.16,
+      "evidence_with_handle_or_hashtag_pct": 2.52,
+      "explanation_with_handle_or_hashtag_pct": 0.33,
+      "any_input_pct": 2.54
+    },
+    "validation": {
+      "claims": 972,
+      "claim_with_handle_or_hashtag_pct": 0.1,
+      "evidence_with_handle_or_hashtag_pct": 2.06,
+      "explanation_with_handle_or_hashtag_pct": 0.31,
+      "any_input_pct": 2.06
+    },
+    "test": {
+      "claims": 1225,
+      "claim_with_handle_or_hashtag_pct": 0.16,
+      "evidence_with_handle_or_hashtag_pct": 2.2,
+      "explanation_with_handle_or_hashtag_pct": 0.33,
+      "any_input_pct": 2.2
+    }
+  },
+  "test": {
+    "test_claims_with_handle_or_hashtag_in_input": 27,
+    "test_pretrained_known_fix": {
+      "bertscore_f1_with": 86.66,
+      "bertscore_f1_without": 87.14,
+      "handles_kept_in_outputs": 3
+    },
+    "test_finetuned_known_fix": {
+      "bertscore_f1_with": 87.69,
+      "bertscore_f1_without": 88.41,
+      "handles_kept_in_outputs": 3
+    }
+  },
+  "tokenizer_examples": {
+    "@FierceFemtivist": [
+      "▁@",
+      "Fi",
+      "er",
+      "ce",
+      "F",
+      "e",
+      "m",
+      "tiv",
+      "ist"
+    ],
+    "#COVID19": [
+      "▁#",
+      "CO",
+      "VI",
+      "D",
+      "19"
+    ],
+    "#vaccines": [
+      "▁#",
+      "vac",
+      "cine",
+      "s"
+    ],
+    "@CDCgov": [
+      "▁@",
+      "CDC",
+      "gov"
+    ]
+  }
+}

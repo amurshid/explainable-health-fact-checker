@@ -14,13 +14,15 @@ sequences (`no_repeat_ngram_size=3`, chosen on validation data) fixed that. With
 fine-tuned model is better on every metric: BERTScore F1 88.40 against 87.13 (+1.26, 95% CI +1.13 to +1.40) and
 ROUGE-1 F1 33.75 against 22.01.
 
-I also ran the model on Ahnaf's retrieved evidence (section 4.3). With the sentences from the article his retriever
-picked, BERTScore F1 is 88.08, 0.26 points below his sentences from the correct article (88.34). The whole loss comes
-from the 28% of claims where the retriever picked the wrong article. On the same retrieved evidence, the fine-tuned
-model is 1.05 BERTScore points above the original Flan-T5.
+Following the instructor's guidance, each part of the project is trained and tested on gold inputs only, and the
+parts are only chained together in the demo. All results here use my sentences from the correct (gold) article. I
+also ran the model on Ahnaf's evidence files as a demo check (section 4.3); those runs are not part of the
+evaluation, so their scores are not reported.
 
-One optional check is still open: comparing epoch 1 with epoch 3 on validation, which I skipped to save GPU time
-(section 4.2).
+The epoch 1 against epoch 3 comparison, skipped at first to save GPU time, was later run on 300 validation claims
+(section 4.5): 88.11 against 88.14 BERTScore F1.
+
+I also ran more experiments (sections 4.5 and 4.6): decoding, prompt and evidence ablations, a learning-rate sweep, two more seeds, and an NLI faithfulness check. Three seeds give 88.37 ± 0.04 BERTScore F1, fine-tuning still beats the original model with its best prompt (+0.80), and a higher learning rate (3e-4) reaches 88.60. The faithfulness check shows the cost: fine-tuned explanations contradict the evidence about twice as often as the original model's (22% against 10%), mostly by restating false claims as fact.
 
 All numbers below come from the files the run saved. The full tables, printed by `tools/summarize_results.py`, are
 in `results/summary_tables.md`.
@@ -209,66 +211,24 @@ Validation loss went 2.5034, 2.4748, 2.4694: down 0.0286 after epoch 2 and anoth
 stopping never kicked in. More epochs helped, but each one less than the last, and a fourth would probably add very
 little.
 
-I didn't run the optional check that compares validation BERTScore for epoch 1 and epoch 3. It needs 2 × 972 beam
-search runs, about three GPU hours at the looping rate seen here. `UZAIR_VALIDATION_GEN=1` turns it on, and the epoch 1
-checkpoint is still saved. Loss and generation scores measure different things, so the loss alone can't tell whether
-epoch 3 loops more or less than epoch 1.
+I first skipped the check that compares validation BERTScore for epoch 1 and epoch 3, because on the full
+validation set it needs about three GPU hours at the looping rate. With the repetition fix it's much cheaper, and
+on the 300 validation claims epoch 1 scores 88.11 and epoch 3 88.14 (section 4.5). So the extra epochs lowered
+the loss but barely changed the explanations.
 
-### 4.3 What happens with Ahnaf's retrieved evidence?
+### 4.3 Demo check on Ahnaf's evidence
+
+The instructor asked that each part be trained and tested on gold inputs only, and that the parts use each other's
+outputs only in the demo. So every result in this report uses my sentences from the correct (gold) article, and this
+section is only a check that the parts fit together.
 
 Ahnaf's retriever (repository commit `b9d9d39`) produced two files with three sentences for each of the 1,225 test
-claims. `retrieved_test.jsonl` has sentences from the article his retriever picked, which is the full system.
-`gold_article_test.jsonl` has his sentences from the correct article. He used my split file, and I checked that it
-assigns every claim to the same split. His retriever picked the correct article for 880 of the 1,225 claims (71.8%).
-
-I ran both files through the same fine-tuned model with the repetition fix from section 4.4 (notebook step 5c), so
-only the evidence differs from my known-article run. As a baseline, the original Flan-T5 ran on both files with the
-same settings. No output was empty, hit the length limit, or had a prompt over 512 tokens.
-
-| Evidence (fine-tuned + fix, n = 1,225) | BERTScore P / R / F1 | ROUGE-1 F1 | ROUGE-2 F1 | ROUGE-L F1 |
-|---|---|---:|---:|---:|
-| My selector, correct article | 89.52 / 87.36 / 88.40 | 33.75 | 13.87 | 25.10 |
-| Ahnaf's sentences, correct article | 89.43 / 87.34 / 88.34 | 33.58 | 13.86 | 24.87 |
-| Ahnaf's sentences, retrieved article | 89.14 / 87.11 / 88.08 | 32.44 | 13.19 | 24.12 |
-| Original Flan-T5 + fix, my selector | 89.11 / 85.33 / 87.13 | 22.01 | 8.54 | 17.50 |
-| Original Flan-T5 + fix, Ahnaf's correct article | 89.11 / 85.34 / 87.14 | 22.12 | 8.53 | 17.53 |
-| Original Flan-T5 + fix, Ahnaf's retrieved article | 88.99 / 85.24 / 87.03 | 21.55 | 8.20 | 17.06 |
-
-Pooled over the test set, ROUGE-1 / ROUGE-2 / ROUGE-L F1 are 33.12 / 12.43 / 21.74 with my selector, 33.13 / 12.57 /
-21.65 with Ahnaf's correct-article sentences, and 31.50 / 11.24 / 20.63 with his retrieved sentences.
-
-Changes in F1 on the same claims (95% article-bootstrap CI):
-
-| Comparison | BERTScore | ROUGE-1 | ROUGE-2 | ROUGE-L |
-|---|---|---|---|---|
-| Retrieved vs Ahnaf's correct article | −0.26 (−0.33, −0.18) | −1.14 (−1.54, −0.75) | −0.66 (−0.96, −0.37) | −0.76 (−1.10, −0.42) |
-| Retrieved vs my selector | −0.31 (−0.43, −0.20) | −1.31 (−1.99, −0.70) | −0.68 (−1.25, −0.10) | −0.98 (−1.59, −0.42) |
-| Ahnaf's correct article vs my selector | −0.06 (−0.14, +0.03) | −0.18 (−0.76, +0.40) | −0.02 (−0.55, +0.54) | −0.23 (−0.74, +0.31) |
-| Fine-tuning effect, retrieved evidence (full system vs original Flan-T5) | +1.05 (+0.93, +1.18) | +10.89 (+10.15, +11.70) | +4.99 (+4.45, +5.56) | +7.05 (+6.40, +7.73) |
-| Fine-tuning effect, Ahnaf's correct article | +1.20 (+1.08, +1.33) | +11.46 (+10.69, +12.32) | +5.32 (+4.77, +5.92) | +7.35 (+6.69, +8.04) |
-| Original Flan-T5: retrieved vs my selector | −0.10 (−0.24, +0.01) | −0.46 (−1.09, +0.14) | −0.33 (−0.85, +0.23) | −0.43 (−1.00, +0.13) |
-
-Split by whether the retriever found the right article (`results/retrieval_correct_vs_wrong_article.csv`):
-
-| Retriever result | Claims | BERTScore F1, retrieved / correct article | ROUGE-L F1, retrieved / correct article |
-|---|---:|---|---|
-| Correct article | 880 | 88.38 / 88.38 | 25.20 / 25.20 |
-| Wrong article | 345 | 87.32 / 88.23 | 21.34 / 24.03 |
-
-Ahnaf's sentence choice and mine work equally well when both use the correct article: the differences are tiny and
-none is statistically clear. The cost comes from the wrong article picks. On the 345 claims where the retriever
-picked the wrong article, BERTScore F1 drops by 0.9 points and ROUGE-L by 2.7. On the 880 where it picked the right
-one, the evidence and the scores are the same as with the correct article. Averaged over the whole test set that's a
-loss of 0.26 BERTScore points. Given the same retrieved evidence, the fine-tuned model beats the original Flan-T5 by
-1.05 BERTScore and 10.9 ROUGE-1 points (67% of claims better), against 1.20 to 1.26 with correct evidence, so the
-full system keeps most of the fine-tuning gain. The original model hardly reacts to the evidence source (−0.10, not
-statistically clear), because its short outputs mostly restate the claim or copy a sentence. The fine-tuned model
-uses the evidence more, so it gains more from good evidence and loses more from bad. Even with the wrong article, the model scores fairly well, probably because
-the retrieved article is usually on a similar topic and many explanations follow a similar pattern. That also means
-these metrics don't fully show how wrong an explanation built on the wrong article can be.
-
-I only ran these with the repetition fix. `UZAIR_UPSTREAM_SPEC=1` adds the spec-decoding runs, at about two hours
-per file. Ahnaf's train and validation files would allow retraining on his sentences, which wasn't required.
+claims: `retrieved_test.jsonl`, from the article his retriever picked, and `gold_article_test.jsonl`, his sentences
+from the correct article. He used my split file, and I checked that it assigns every claim to the same split. I ran
+both files through the fine-tuned model with the repetition fix from section 4.4 (notebook step 5c). Every claim got
+an explanation, none was empty or hit the length limit, and no prompt went over 512 tokens, so the model can take his
+files as they are. Because these runs take another part's output as input, I don't report their scores. The outputs
+are in `predictions/test_{pretrained,finetuned}_{retrieved,gold_article}_fix.jsonl`.
 
 ### 4.4 Fixing the repetition loops
 
@@ -341,6 +301,103 @@ There are some catches:
 3. With the fix the fine-tuned model copies more from the evidence: 32.9% of its 4-word sequences come from the
    evidence, against 22.2% with the spec decoding. Part of the gain comes from copying.
 
+### 4.5 More experiments: decoding, prompts, evidence, learning rate and seeds
+
+The main run used one configuration, so I tested how much each choice matters. Everything was decided on validation
+(the same 300 claims used for the repetition fix), and only the final candidates were run on test. Code:
+`experiments/run_experiments.py`; all rows are in `experiments/results/experiment_results.csv`, and paired test
+comparisons in `experiments/results/test_comparisons.json`. All runs use the repetition fix.
+
+**Decoding (fine-tuned model, validation, BERTScore F1).** The current setting scores 88.14. Length penalty 0.7
+(shorter outputs) gives 88.23 (+0.09, CI +0.03 to +0.16), and 1.5 and 2.0 (longer) give 87.88 and 87.41. Eight beams
+give 88.13 and forcing at least 20 tokens gives 88.06. The epoch 1 and epoch 2 checkpoints score 88.11 and 88.06.
+Decoding is close to its limit for this model; longer outputs lose more precision than they gain in recall.
+
+**Prompt (original Flan-T5, validation).** The fixed prompt scores 86.89. Removing the instruction line gives 86.58
+(−0.31, CI −0.56 to −0.06). The instruction "Summarize what the evidence says about the claim." gives 87.45 (+0.56,
+CI +0.33 to +0.80). On test that prompt gives the original model 87.60 BERTScore F1 and 19.54 ROUGE-L, so it's a
+stronger baseline. The fine-tuned model still beats it: +0.80 BERTScore (CI +0.68 to +0.92, 63% of claims better) and
++5.56 ROUGE-L. The fine-tuned model was trained with the fixed prompt, so only the zero-shot model was prompt-tested.
+
+**Evidence (validation).** To see how much each model uses the evidence, I gave it no evidence, or the evidence of a
+different claim:
+
+| Evidence given | Fine-tuned BERTScore F1 | Original BERTScore F1 |
+|---|---|---|
+| Its own evidence | 88.14 | 86.89 |
+| None | 87.78 (−0.36, CI −0.62 to −0.13) | 86.65 (−0.24, CI −0.53 to +0.03) |
+| Another claim's evidence | 83.32 (−4.82, CI −5.17 to −4.47) | 84.29 (−2.59, CI −2.95 to −2.24) |
+
+Wrong evidence hurts the fine-tuned model about twice as much as the original one, so it does rely on the evidence.
+But with no evidence at all it loses only a third of a point: the claim alone carries most of the score, because
+many journalist explanations largely restate the claim.
+
+**Learning rate (validation, checkpoint chosen by validation loss).**
+
+| Learning rate | Validation loss | BERTScore F1 | ROUGE-L F1 |
+|---|---:|---:|---:|
+| 5e-5 (main run) | 2.4694 | 88.14 | 24.12 |
+| 1e-4 | 2.4439 | 88.22 | 25.15 |
+| 3e-4 | 2.4359 | 88.34 | 26.00 |
+
+Higher learning rates help a little and consistently. The 3e-4 model, run once on test, scores 88.60 BERTScore F1,
+35.30 ROUGE-1, 15.08 ROUGE-2 and 26.37 ROUGE-L: +0.20 BERTScore over the main run (CI +0.12 to +0.29) and +1.47 over
+the original model. It is slightly less grounded in the evidence, though (section 4.6), so I kept the main run as the
+reported model and list this as the tuned variant.
+
+**Seeds (test).** Two more runs of the main recipe with seeds 13 and 7:
+
+| Seed | BERTScore F1 | ROUGE-1 F1 | ROUGE-L F1 | Gain over original Flan-T5 (BERTScore, 95% CI) |
+|---|---:|---:|---:|---|
+| 42 (main run) | 88.40 | 33.75 | 25.10 | +1.26 (+1.13, +1.40) |
+| 13 | 88.38 | 33.95 | 25.10 | +1.25 (+1.12, +1.39) |
+| 7 | 88.32 | 33.88 | 24.94 | +1.19 (+1.06, +1.34) |
+| Mean ± SD | 88.37 ± 0.04 | 33.86 ± 0.10 | 25.04 ± 0.09 | |
+
+The spread between seeds is about 30 times smaller than the fine-tuning gain, so the result doesn't depend on a lucky
+run.
+
+**@handles and #hashtags.** The proposal planned a keep/remove/replace test for social-media text. For the generator
+it isn't worth running: handles or hashtags appear in 2.2% of test inputs and 0.3% of journalist explanations, the
+Flan-T5 tokenizer keeps them intact (`@CDCgov` becomes `@`, `CDC`, `gov` and decodes back unchanged), and fine-tuning
+helps on those claims too (87.69 against 86.66). I kept them as they are (`experiments/results/social_text_check.json`).
+
+### 4.6 Faithfulness: is each sentence supported by the evidence?
+
+BERTScore and ROUGE compare with the journalist's wording, not with the evidence, so they can't tell when an
+explanation states something the evidence doesn't support. To check that, an NLI model
+(`MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`) reads the three evidence sentences the model was given and decides,
+for each generated sentence, whether the evidence entails it, contradicts it, or neither. Per explanation I record the
+mean entailment probability (support), whether every sentence is entailed, and whether any sentence is contradicted.
+Code: `experiments/faithfulness.py`; results in `experiments/results/faithfulness/`.
+
+| Test run (with the fix) | Support | Fully supported | Contradicts the evidence |
+|---|---:|---:|---:|
+| Original Flan-T5, my evidence | 62.6 | 59.4% | 10.0% |
+| Original Flan-T5, "summarize" prompt | 57.2 | 57.4% | 10.3% |
+| Fine-tuned, my evidence (seed 42) | 43.8 | 36.2% | 22.3% |
+| Fine-tuned, seeds 13 and 7 | 44.1 / 43.9 | 36.9% / 36.1% | 21.3% / 22.2% |
+| Fine-tuned, learning rate 3e-4 | 40.3 | 31.4% | 22.9% |
+| Journalists' explanations | 23.0 | 13.8% | 14.4% |
+
+Fine-tuning lowers support by 18.7 points (CI −21.2 to −15.9) and doubles the share of explanations that contradict
+the evidence (+12.2 points, CI +9.7 to +14.8). Contradictions are most common for false and mixture claims (26% and
+27%, against 19% for true). Two things drive this:
+
+- The original model mostly copies an evidence sentence, which is trivially supported but isn't much of an
+  explanation. The fine-tuned model writes like the journalists, who use facts from the whole article, not just three
+  sentences. Their own explanations score only 23.0 support, so low support partly means "uses outside knowledge".
+- The real problem is restating the claim. PolitiFact-style references often open with "X says Y", and the model
+  learned to write the claim as a statement. For a false claim that reads as asserting a falsehood. For example, for
+  claim 39800 it wrote "The Centers for Disease Control and Prevention (CDC) has advised young mothers to delay
+  breastfeeding because studies show that it could make vaccines less effective", while the evidence says the CDC
+  encourages breastfeeding and the study doesn't suggest delaying it.
+
+The tuned learning rate makes this slightly worse. NLI models make mistakes too, so these numbers are estimates, but
+the gap between the original and fine-tuned models is large and the same in all three seeds. Generating several
+candidates and keeping the one the evidence supports best, judged by the same NLI check, would be the natural next
+step.
+
 ## 5. Examples (`results/qualitative_review.json`)
 
 I picked three test claims whose reference isn't copied word for word from the article. The notebook shows the claim,
@@ -405,12 +462,12 @@ All paths are inside `generation/` unless they start with another top-level fold
 | Data preparation | `prepare_pubhealth.py`, with the shared text code in `pubhealth_common.py` |
 | Training, scoring and inference code | `explain_lib.py`, including `generate_explanation(claim_id, claim, evidence, model_dir=...)` |
 | Split | `shared/splits/split_manifest.jsonl` (the prepared data is rebuilt from it in `data/prepared/`, git-ignored) |
-| Ahnaf's evidence files | `retrieval/evidence/retrieved_test.jsonl` and `gold_article_test.jsonl` |
+| Ahnaf's evidence files (demo check only) | `retrieval/evidence/retrieved_test.jsonl` and `gold_article_test.jsonl` |
 | Run records | `results/run_metadata.json`, `environment.json`, `smoke_check.json`, `training_record.json`, `epoch_timing.json`, `token_coverage_known_article.json`, `data_audit.json` |
 | Repetition fix choice | `results/decoding_fix_selection.json` |
 | Score tables | `results/aggregate_scores.csv`, `paired_comparisons.csv`, `summary_tables.md`, `retrieval_correct_vs_wrong_article.csv` |
 | Plots | `results/loss_curve.png`, `f1_by_condition.png`, `retrieval_comparison.png` |
-| Test predictions | `predictions/test_{pretrained,finetuned}_known[_fix].jsonl` and `test_{pretrained,finetuned}_{retrieved,gold_article}_fix.jsonl` |
+| Test predictions | `predictions/test_{pretrained,finetuned}_known[_fix].jsonl`; demo check: `test_{pretrained,finetuned}_{retrieved,gold_article}_fix.jsonl` |
 | Final model | `outputs/generation_runs/uzair_flant5_run/selected_model/` (948 MB, not in git) |
 
 Each prediction line has `claim_id`, `evidence_source`, `generated_explanation`, `reference`, `label`, and

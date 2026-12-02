@@ -1,0 +1,33 @@
+{
+  "name": "lr3e-4",
+  "learning_rate": 0.0003,
+  "label_smoothing": 0.0,
+  "max_epochs": 3,
+  "warmup_ratio": 0.05,
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 547,
+      "eval_loss": 2.4656927585601807,
+      "checkpoint": "checkpoint-547"
+    },
+    {
+      "epoch": 2,
+      "step": 1094,
+      "eval_loss": 2.436616897583008,
+      "checkpoint": "checkpoint-1094"
+    },
+    {
+      "epoch": 3,
+      "step": 1641,
+      "eval_loss": 2.4358949661254883,
+      "checkpoint": "checkpoint-1641"
+    }
+  ],
+  "best_checkpoint": "checkpoint-1641",
+  "best_eval_loss": 2.4358949661254883,
+  "wall_seconds": 3017.8132506999973,
+  "gpu_memory_fraction": 0.95,
+  "gpu_free_gib_at_start": 6.90234375,
+  "peak_gpu_gib": 4.9338788986206055
+}

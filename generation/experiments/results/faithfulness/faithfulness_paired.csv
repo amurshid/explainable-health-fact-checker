@@ -1,0 +1,9 @@
+a,b,metric,change_b_minus_a,ci95_low,ci95_high
+test_pretrained_known_fix,test_finetuned_known_fix,support,-18.718951985827406,-21.23839643123933,-15.847754511138264
+test_pretrained_known_fix,test_finetuned_known_fix,contradicted,12.244897959183673,9.69805694096021,14.787883980247862
+test_pretrained_retrieved_fix,test_finetuned_retrieved_fix,support,-20.06848787183473,-22.822227660435583,-17.393140377625453
+test_pretrained_retrieved_fix,test_finetuned_retrieved_fix,contradicted,11.428571428571429,8.713355048859935,14.06406531656614
+test_finetuned_gold_article_fix,test_finetuned_retrieved_fix,support,-2.7947011280276843,-4.19302485089819,-1.3646061553958653
+test_finetuned_gold_article_fix,test_finetuned_retrieved_fix,contradicted,1.3877551020408163,-0.3265439618202146,3.0995738589073474
+test_finetuned_known,test_finetuned_known_fix,support,-1.5702236152511821,-3.0058704210104867,-0.09090016685014761
+test_finetuned_known,test_finetuned_known_fix,contradicted,1.0612244897959184,-0.9748370351290842,3.0945255900756323

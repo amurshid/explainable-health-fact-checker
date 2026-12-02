@@ -1,0 +1,7 @@
+{
+  "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "premise": "the 3 evidence sentences the model was given",
+  "hypothesis": "each generated sentence (first 12 at most)",
+  "supported": "every sentence p_entail > 0.5",
+  "contradicted": "any sentence p_contradict > 0.5"
+}

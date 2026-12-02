@@ -1,0 +1,34 @@
+{
+  "name": "seed13",
+  "learning_rate": 5e-05,
+  "label_smoothing": 0.0,
+  "max_epochs": 3,
+  "seed": 13,
+  "warmup_ratio": 0.05,
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 547,
+      "eval_loss": 2.5004358291625977,
+      "checkpoint": "checkpoint-547"
+    },
+    {
+      "epoch": 2,
+      "step": 1094,
+      "eval_loss": 2.477672576904297,
+      "checkpoint": "checkpoint-1094"
+    },
+    {
+      "epoch": 3,
+      "step": 1641,
+      "eval_loss": 2.4713778495788574,
+      "checkpoint": "checkpoint-1641"
+    }
+  ],
+  "best_checkpoint": "checkpoint-1641",
+  "best_eval_loss": 2.4713778495788574,
+  "wall_seconds": 3133.1826242000025,
+  "gpu_memory_fraction": 0.95,
+  "gpu_free_gib_at_start": 6.90234375,
+  "peak_gpu_gib": 4.93163537979126
+}
